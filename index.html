@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Marudheeswara · Pure Vegetarian · Iyer Bungalow, Madurai</title>
+    <meta name="description" content="Experience Madurai through the art-filled interiors, vegetarian dining and Tamil hospitality of Marudheeswara, Iyer Bungalow." />
+    <meta name="theme-color" content="#241a16" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Canonical + Open Graph (update og:url / canonical to the final deployed URL — see README) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marudheeswara" />
+    <meta property="og:title" content="Marudheeswara · Pure Vegetarian · Iyer Bungalow, Madurai" />
+    <meta property="og:description" content="Madurai lives here. Art, tradition and pure vegetarian dining in Iyer Bungalow, Madurai." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marudheeswara — pure vegetarian restaurant, Iyer Bungalow, Madurai" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="ta_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Marudheeswara · Pure Vegetarian · Iyer Bungalow, Madurai" />
+    <meta name="twitter:description" content="Madurai lives here. Art, tradition and pure vegetarian dining in Iyer Bungalow, Madurai." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Actual venue hero, locally served. -->
+    <link rel="preload" as="image" href="/images/venue/dining-hall.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Verified facts only: no phone, no hours, no street address. Extend when verified (see README). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Marudheeswara",
+      "servesCuisine": ["South Indian", "Vegetarian"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Iyer Bungalow, Madurai",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN"
+      }
+    }
+    </script>
+    <style>
+      /* First-paint background so the page opens on the preloader's dim
+         pillared corridor before CSS/JS arrive — no white flash. Must match
+         .intro-root in src/index.css (v5 temple-corridor intro). */
+      html { background: #241a16; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

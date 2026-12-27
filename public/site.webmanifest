@@ -1,0 +1,11 @@
+{
+  "name": "Marudheeswara",
+  "short_name": "Marudheeswara",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#140C08",
+  "background_color": "#140C08",
+  "display": "standalone"
+}

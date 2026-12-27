@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Leaf mark · Marudheeswara -->
+  <rect width="64" height="64" rx="14" fill="#140C08"/>
+  <path d="M32 50 C 18 42, 14 30, 16 18 C 28 16, 42 20, 46 32 C 49 42, 42 50, 32 50 Z"
+        fill="#3E5A2E"/>
+  <path d="M32 49 C 27 40, 24 30, 24 20" stroke="#FBF5E9" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M28.5 36 C 25.5 34.5, 23.5 32, 22.5 29 M30.5 30 C 27.5 28.5, 25.8 26.5, 25 24 M33 24.5 C 31 23, 29.5 21.3, 28.8 19.2"
+        stroke="#FBF5E9" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <circle cx="40" cy="24" r="2.6" fill="#E3A21A"/>
+</svg>

@@ -1,0 +1,315 @@
+/* MARUDHEESWARA — the room, the art, the table.
+   The supplied venue photography sets the material language: dark timber,
+   terracotta mural walls, sage upholstery, ivory table tops and brass light. */
+:root{
+  --venue-ivory:#f6f1e8;--venue-stone:#e8dfd2;--venue-clay:#a3654c;
+  --venue-ink:#2d211c;--venue-wood:#241b18;--venue-bronze:#4a342b;
+  --venue-sage:#58716a;--venue-green:#273d37;--venue-gold:#d6aa73;
+  --venue-gutter:clamp(22px,6.1vw,112px);
+  --cinema-gutter:var(--venue-gutter);
+  --color-jasmine:#f8f1e5;--color-cream:#f8f1e5;--color-ink:#33251e;
+  --color-mute:#6e5e53;--color-sand:#dacbbb;--color-night:#211917;
+  --color-kumkum:#87553f;--color-kumkum-deep:#673d2d;--color-brass:#b18a5f;
+  --color-turmeric:#d9b178;--color-gold-light:#e7c28f;--color-leaf:#56786c;
+  --color-forest:#31473e;--color-maroon:#4a3129;--color-maroon-night:#2b211d;
+}
+html{background:var(--venue-wood)}
+.venue-wrap{width:min(100%,1660px);margin-inline:auto;padding-inline:var(--venue-gutter)}
+.venue-display{font-family:var(--font-display);font-weight:430;line-height:.99;letter-spacing:-.055em;font-size:clamp(44px,6vw,94px);overflow-wrap:break-word}
+.venue-display em{font-weight:400;font-style:italic;color:var(--venue-clay)}
+.venue-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:650;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:#80513c;margin-bottom:24px}
+.venue-line{width:27px;height:1px;background:currentColor;flex:none}
+.venue-primary{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-height:53px;padding:15px 21px;background:#dfbc87;color:#2d2019;text-decoration:none;border:1px solid #dfbc87;font-size:14px;font-weight:650;transition:background .23s,transform .23s}
+.venue-primary:hover{background:#f7dcad;transform:translateY(-2px)}
+.venue-text-link{display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none;color:#f8ecdc;border-bottom:1px solid #cbb18e70;transition:color .2s,border-color .2s}
+.venue-text-link:hover{color:#f1c68a;border-color:#e6bd82}
+.venue-primary:focus-visible,.venue-text-link:focus-visible,.venue-detail button:focus-visible{outline:2px solid #e6b77d;outline-offset:5px}
+/* A photographic threshold. The photo is real, not a stock / generated dining room. */
+.venue-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:max(690px,100svh);overflow:hidden;color:#faf0e3;background:#291c18}
+.venue-hero-photo{position:absolute;z-index:-4;inset:0 0 0 25%;overflow:hidden;background:#40312b}
+.venue-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 50%;transform-origin:60% 52%}
+.venue-hero-wash{position:absolute;z-index:-3;inset:0;background:linear-gradient(90deg,#251b18 0%,#251b18 17%,#251b18ef 30%,#251b189b 44%,#251b1833 59%,transparent 75%),linear-gradient(0deg,#211713c7 0%,transparent 25%,transparent 80%,#2117138c 100%)}
+.venue-hero-frame{position:absolute;inset:89px 25px 23px;border:1px solid #e9c9a125;z-index:-1;pointer-events:none}
+.venue-hero-inner{width:min(100%,1660px);margin:auto;padding:133px var(--venue-gutter) 107px}
+.venue-hero-copy{max-width:610px;width:46%;min-width:440px}
+.venue-hero-eyebrow{color:#e6c59d;flex-wrap:wrap;letter-spacing:.1em;margin-bottom:21px}
+.venue-dot{width:8px;height:8px;border:1px solid #aec7a7;border-radius:50%;box-shadow:inset 0 0 0 2px #29483e;background:#aec7a7;flex:none}
+.venue-hero-title{font-family:var(--font-display);font-weight:440;font-size:clamp(86px,9.3vw,154px);line-height:.86;letter-spacing:-.07em;margin-left:-.04em}
+.venue-hero-title>span,.venue-hero-title>em{display:block;position:relative}
+.venue-hero-title>em{font-weight:395;font-style:italic;color:#e7be88;margin-top:.05em;letter-spacing:-.07em;padding-bottom:.07em}
+.venue-hero-intro{font-size:clamp(16px,1.3vw,19px);max-width:440px;line-height:1.65;color:#eadccd;margin:25px 0 0}
+.venue-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:19px;margin-top:28px}
+.venue-hero-bottom{position:absolute;inset:auto var(--venue-gutter) 40px;display:flex;justify-content:space-between;align-items:center;color:#dac5ac;gap:20px;font-size:11px}
+.venue-scroll-cue{display:flex;align-items:center;gap:10px;min-height:44px}
+.venue-scroll-cue svg{border:1px solid #cbb18e80;border-radius:50%;box-sizing:content-box;padding:8px;transition:transform .25s}
+.venue-scroll-cue:hover svg{transform:translateY(4px)}
+.venue-photo-credit{background:#2c221bd6;padding:9px 12px;letter-spacing:.05em;font-size:11px;border-left:1px solid #cfab79}
+@media(prefers-reduced-motion:no-preference){.venue-hero[data-ready=false] [data-hero-line],.venue-hero[data-ready=false] [data-hero-detail]{opacity:0}}
+
+/* Editorial introduction: the skyline leads into the actual restaurant. */
+.venue-story{background:var(--venue-ivory);color:var(--venue-ink);scroll-margin-top:76px}
+.venue-story-intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.65fr);gap:clamp(30px,5vw,85px);align-items:end;padding-top:clamp(78px,10vw,148px);padding-bottom:clamp(38px,6vw,78px)}
+.venue-story-intro-side{font-size:clamp(17px,1.5vw,21px);line-height:1.65;color:#6a5447;max-width:395px;padding-bottom:4px}
+.venue-story-intro .venue-display{font-size:clamp(44px,6.5vw,100px)}
+.venue-roots{position:relative;display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);grid-template-rows:auto auto;column-gap:clamp(24px,5vw,88px);align-items:start;padding-bottom:clamp(72px,10vw,140px)}
+.venue-city-image{grid-column:1;grid-row:1;margin:0;align-self:start}
+.venue-roots-image{grid-column:2;grid-row:1/3;margin:clamp(46px,8vw,125px) 0 0}
+.venue-photo-mask{overflow:hidden;position:relative;background:#b89e86}
+.venue-city-image .venue-photo-mask{aspect-ratio:1.45}
+.venue-roots-image .venue-photo-mask{aspect-ratio:4/3}
+.venue-photo-mask img{display:block;width:100%;height:100%;object-fit:cover}
+.venue-city-image img{object-position:68% 50%}
+.venue-roots-image img{object-position:center}
+.venue-roots figcaption{padding-top:13px;line-height:1.45;font-size:11px;color:#766453;letter-spacing:.04em}
+.venue-roots-caption{grid-row:2;grid-column:1;padding-top:34px;padding-right:8%;color:#714a35;align-self:end}
+.venue-roots-caption span{font-family:'Noto Serif Tamil',serif;display:block;font-size:clamp(22px,3vw,43px);line-height:1.5;font-weight:600}
+.venue-roots-caption p{font-family:var(--font-display);font-size:clamp(25px,2.8vw,42px);line-height:1.14;color:#3c2c22;margin-top:12px}
+
+/* Interactive room studies; photographs stay static unless the guest selects a detail. */
+.venue-detail{background:var(--venue-wood);color:#f6ebdc;padding:clamp(66px,8vw,112px) 0 clamp(70px,8vw,125px);position:relative;overflow:hidden}
+.venue-detail::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#aa6a4c,#c89e6c 26%,#5e7d70 64%,#473328)}
+.venue-detail-heading{display:flex;gap:32px;align-items:end;justify-content:space-between;margin-bottom:clamp(30px,4vw,60px)}
+.venue-detail-heading .venue-eyebrow{color:#dfb785}
+.venue-detail-heading .venue-display{font-size:clamp(43px,5.5vw,84px)}
+.venue-detail-heading .venue-display em{color:#e1b987}
+.venue-detail-heading>p{max-width:290px;color:#d8c8b6;line-height:1.6;font-size:16px}
+.venue-detail-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:0;align-items:stretch}
+.venue-viewfinder{position:relative;overflow:hidden;min-height:clamp(440px,45vw,650px);background:#3c2c25;border:1px solid #c7a87a55}
+.venue-detail-photo{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;animation:venue-photo-in .6s both}
+.venue-detail-photo.detail-art{object-position:39% 68%;transform:scale(1.62);transform-origin:41% 69%}
+.venue-detail-photo.detail-light{object-position:48% 26%;transform:scale(1.16);transform-origin:50% 18%}
+.venue-detail-photo.detail-table{object-position:18% 82%;transform:scale(1.42);transform-origin:25% 90%}
+.venue-detail-photo.detail-room{width:min(100%,520px);height:100%;margin:auto;object-fit:contain;padding:28px}
+@keyframes venue-photo-in{from{opacity:.35}to{opacity:1}}
+.venue-view-expand{position:absolute;bottom:20px;right:20px;width:48px;height:48px;display:grid;place-items:center;background:#2b221cce;color:#f8e9d3;border:1px solid #e4c29b9e;transition:background .2s;cursor:pointer}
+.venue-view-expand:hover{background:#87553f}
+.venue-detail-content{display:flex;flex-direction:column;padding:clamp(23px,3.3vw,50px);background:#30251f;border:1px solid #c8a77955;border-left:0;min-width:0}
+.venue-detail-tabs{display:flex;flex-direction:column;margin-bottom:30px}
+.venue-detail-tabs button{min-height:49px;padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-bottom:1px solid #c9a77b36;color:#d2c3b2;font-size:14px;font-weight:550;transition:color .2s,border-color .2s}
+.venue-detail-tabs button:first-child{border-top:1px solid #c9a77b36}
+.venue-detail-tabs button[aria-pressed=true]{border-bottom-color:#d7ae7e;color:#f3c68e;font-weight:650}
+.venue-detail-tabs button:hover{color:#f5d6ac}
+.venue-detail-tabs svg{flex:none}
+.venue-detail-description{min-height:185px;animation:venue-copy-in .45s both}
+.venue-detail-description h3{font-family:var(--font-display);font-size:clamp(31px,3vw,49px);line-height:1.06;letter-spacing:-.035em;font-weight:440;color:#fff3e2;margin-bottom:17px}
+.venue-detail-description p{font-size:15px;line-height:1.75;color:#d8c9b9}
+@keyframes venue-copy-in{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
+.venue-detail-controls{display:flex;gap:9px;align-items:center;margin-top:auto;padding-top:20px}
+.venue-detail-controls button{display:grid;place-items:center;width:45px;height:45px;border:1px solid #b1916b;color:#f1d2a5;border-radius:50%;transition:background .2s,color .2s}
+.venue-detail-controls button:hover{background:#e1b987;color:#27201b}
+
+/* Hospitality is a different room: green upholstery and quiet brass warmth. */
+.venue-welcome{position:relative;isolation:isolate;background:#30433c;color:#f7ebdc;padding:clamp(75px,10vw,145px) 0;scroll-margin-top:78px;overflow:hidden}
+.venue-welcome::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 90% 90%,#1a302999,transparent 66%),linear-gradient(125deg,#384c43,#253c35);pointer-events:none}
+.venue-welcome-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(34px,6vw,110px);align-items:center}
+.venue-welcome-copy .venue-eyebrow{color:#e2c197;margin-bottom:25px}
+.venue-welcome-tamil{font-family:'Noto Serif Tamil',serif;display:block;color:#dcb986;font-size:clamp(26px,3vw,50px);line-height:1.5;margin-bottom:19px;font-weight:600}
+.venue-welcome-copy .venue-display{font-size:clamp(43px,5vw,76px)}
+.venue-welcome-copy .venue-display em{color:#e3bf8d}
+.venue-welcome-copy>p:not(.venue-eyebrow){line-height:1.75;font-size:clamp(16px,1.4vw,19px);max-width:465px;margin-top:24px;color:#e0d6c6}
+.venue-welcome-copy>p.venue-welcome-last{padding-top:22px;border-top:1px solid #c9ac8059;font-size:16px;color:#e4c797;font-weight:550;margin-top:30px}
+.venue-welcome-table{min-width:0;border:1px solid #c4a57877;padding:9px 9px 12px}
+.venue-welcome-table .ba-clip{border-radius:0;border:0;min-height:350px;height:clamp(350px,35vw,560px);--serve-position:50%;--before-alpha:1;--after-alpha:1;touch-action:pan-y}
+.venue-welcome-table .ba-handle{background:#283d34;border-color:#f0d2a7}
+.venue-welcome-table figure{margin:0}
+.venue-welcome-table figcaption{padding:0 7px;color:#e6d8c5}
+.venue-image-note{font-size:11px;color:#c8b9a7;padding:8px 7px 0;line-height:1.4}
+
+/* Menu and content rails: no dashboard look; readable, tactile, useful. */
+#culinary{background:#f4eee3;padding-top:0;padding-bottom:clamp(70px,9vw,125px);scroll-margin-top:75px}
+.venue-menu-inner{padding-top:clamp(70px,9vw,125px)}
+#culinary .text-h2{font-size:clamp(42px,5.6vw,84px);line-height:1.06;font-weight:430;letter-spacing:-.055em}
+#culinary .cinema-section-em-light{color:#a3654c}
+#culinary .course-label{color:#7c503d;margin-bottom:6px}
+.venue-signatures{position:relative}
+.venue-signature-panel{background:#372a25;color:#f5e9dc;padding:clamp(20px,3.5vw,50px);border-top:3px solid #ad7755}
+.venue-signature-title{font-family:var(--font-display);font-size:clamp(28px,3.5vw,52px);font-weight:430;letter-spacing:-.035em;line-height:1.05}
+#culinary .signature-card{border-radius:0}
+#culinary .signature-arrow{border-radius:50%}
+#culinary .ticket{background:#fcf8f0;border-color:#bd9a736b}
+#culinary .ticket h3,#culinary [role=tabpanel] h3{font-weight:480;letter-spacing:-.016em}
+#culinary .chip{border-radius:0;min-height:44px}
+#culinary .chip[aria-pressed=true]{background:#526d61;border-color:#526d61;color:#fff3e4}
+#culinary [role=tablist]{color:#6b5546;border-bottom:1px solid #b69b7c70;scrollbar-width:none}
+#culinary [role=tab]{border-radius:0}
+#culinary .cinema-dish-thumb{border:0}
+#culinary [role=tabpanel] li{border-color:#b69b7c4d}
+#culinary [role=tabpanel] li button:not([disabled]){background:#80513e}
+#culinary [role=tabpanel] li button:not([disabled]):hover{background:#644033}
+.venue-menu-grid .venue-stage-slot{min-width:0}
+#culinary .venue-stage-slot>div>div{background:#e2d2bd;border-color:#b18a5f}
+#culinary .ticket .btn-primary{background:#84523d;color:#fff4e1}
+.promotions-section{background:#362821;color:#f8ecdd;padding-block:clamp(65px,8vw,105px)}
+.promotions-kicker{color:#e4c197}
+.promotions-heading h2 em{color:#dfb482}
+.promo-card{background:#f7efe2;color:#37291f;border-color:#b99064;border-radius:0;box-shadow:0 14px 24px #1c100b5c}
+.promo-caption h3{color:#51372b}
+.promo-category{background:#394c40ed;color:#f2ddbf}
+.promo-filters button{border-radius:0;border-color:#cbaa8160;padding-inline:18px}
+.promo-filters button[aria-pressed=true]{color:#302419;background:#dfbd8d;border-color:#dfbd8d}
+.promo-bottom-rule{background:#bf996e55;max-width:min(86%,1000px)}
+.promo-detail{background:#382b25}
+.guest-reviews{background:#eae2d5;color:#3b2d25;border-top:1px solid #cfbfa9}
+.guest-reviews-heading h2{font-size:clamp(45px,5.6vw,86px);letter-spacing:-.05em}
+.guest-reviews-heading h2 em{color:#95634d}
+.guest-review-card{background:#f8f3e9;border-color:#bda68b70;min-height:255px}
+.guest-avatar{background:#dfd1be;color:#76583f}
+.guest-review-button{background:#516c60;border-color:#516c60;color:#fff7ea}
+.guest-review-button:hover{background:#3c554b}
+
+/* Visit: an actual room photograph beside a clear, full-width reservation form. */
+#beyond.venue-visit{background:#2c211d;color:#faeee0;padding:clamp(70px,9vw,130px) 0 clamp(90px,10vw,140px)}
+.venue-visit-heading{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.65fr);gap:clamp(27px,5vw,65px);align-items:end;margin-bottom:clamp(38px,5.5vw,72px)}
+.venue-visit-heading .venue-eyebrow{color:#dcb68a}
+.venue-visit-heading .venue-display em{color:#e4bc89}
+.venue-visit-heading>div:last-child p{font-size:clamp(15px,1.35vw,18px);line-height:1.7;color:#dacaba;max-width:350px}
+.venue-visit-grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:clamp(20px,4vw,55px);align-items:start}
+.venue-visit-aside{display:flex;flex-direction:column;gap:22px;min-width:0}
+.venue-visit-photo{margin:0;border:1px solid #cfad8360;background:#3a2b24}
+.venue-visit-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.venue-visit-photo figcaption{padding:11px 14px;font-size:11px;color:#dfcdb7;letter-spacing:.045em}
+#reserve>div{background:#352924;border-color:#c4a37a65}
+#reserve .text-h2{font-size:clamp(31px,3vw,45px);line-height:1.1}
+#reserve .chip{border-radius:0}
+#reserve .chip-day{border-radius:0}
+#reserve input{border-radius:0}
+#reserve .btn-primary{background:#dbb583;color:#332319}
+#reserve .btn-primary:hover{background:#f0d0a0}
+#reserve .venue-reservation-inner>div{padding:clamp(20px,3.5vw,40px)}
+.venue-visit-grid .rounded-3xl{border-radius:0}
+.venue-visit-grid .rounded-xl,.venue-visit-grid .rounded-2xl{border-radius:3px}
+.venue-visit-grid #reserve .chip[aria-pressed=true]{background:#e0b681;border-color:#e0b681;color:#332319}
+.venue-visit-grid #reserve .bg-kumkum{background:#ab7952}
+footer.cinema-footer{background:#201a17;border-color:#bd97765e}
+footer.cinema-footer .text-jasmine{color:#f3e5d6}
+footer.cinema-footer .text-sand{color:#cebba7}
+
+/* Navigation, mobile actions and common interactive polish. */
+.cinema-header-rail{padding-inline:var(--venue-gutter)!important;background:linear-gradient(180deg,#211813d6,#20171125);border-bottom:1px solid #d4b58b26}
+.cinema-header-rail.cinema-header-solid{background:#281e19f5}
+body .cinema-header-rail .nav-pill{min-height:76px;gap:16px}
+.cinema-header-rail .nav-pill .font-brand{font-size:17px}
+.cinema-header-rail .nav-pill nav a{color:#eee0d0;font-size:13px;font-weight:500}
+.cinema-header-rail .nav-pill nav a[aria-current=true]{color:#ebc28c}
+.cinema-header-rail .nav-pill nav a:hover{color:#fbe4bf}
+.cinema-header-rail .nav-pill .btn-primary{background:#dfbc87;color:#2e2017;border-radius:0}
+.cinema-header-rail .nav-pill div[role=group]{border-radius:3px;background:#2f261e66}
+.cinema-header-rail .nav-pill div[role=group] button{border-radius:2px}
+.cinema-header-rail .nav-pill>button{border-radius:0}
+.venue-mobile-actions{background:#322722;border-top:1px solid #cdad8666}
+.venue-mobile-actions .btn-primary{background:#e5bf91;color:#37251a;border-radius:0}
+.venue-mobile-contact{display:grid;place-items:center;width:48px;min-height:48px;border:1px solid #ceb08a7a;color:#f5e6cf}
+.cinema-progress{background:#bd946926}
+.cinema-progress-fill{background:#e2b77f}
+.intro-root .intro-brand-lite{color:#f2d2a7}
+.intro-skip-lite button{background:#362720;color:#f2d2a7}
+
+/* Tamil typography: never force English italics or negative letterspacing on Tamil. */
+html[lang=ta] .venue-hero-title{font-family:'Noto Serif Tamil',serif;font-size:clamp(42px,5.1vw,79px);letter-spacing:-.02em;line-height:1.2;margin-left:0}
+html[lang=ta] .venue-hero-title>em{letter-spacing:0;font-style:normal;margin-top:.02em}
+html[lang=ta] .venue-display{font-family:'Noto Serif Tamil',serif;font-size:clamp(30px,4.3vw,66px);line-height:1.26;letter-spacing:-.015em}
+html[lang=ta] .venue-display em{font-style:normal}
+html[lang=ta] .venue-detail-description h3{font-family:'Noto Serif Tamil',serif;font-size:clamp(23px,2.5vw,35px);line-height:1.35;letter-spacing:0}
+html[lang=ta] #culinary .text-h2{font-size:clamp(31px,4.2vw,63px);line-height:1.3;letter-spacing:0}
+html[lang=ta] .venue-roots-caption p{font-size:clamp(22px,2.4vw,34px);line-height:1.5}
+
+/* Responsive composition: imagery stays legible, and content does not rely on scroll animation. */
+@media(max-width:1279px){
+  body .cinema-header-rail .nav-pill{gap:9px}
+  .venue-hero-copy{width:52%;min-width:385px}
+}
+@media(min-width:1280px) and (max-width:1450px){.cinema-header-rail .nav-pill nav a{padding-inline:8px;font-size:12px}body .cinema-header-rail .nav-pill{gap:9px}}
+@media(max-width:959px){
+  .venue-story-intro{grid-template-columns:1fr;gap:22px}
+  .venue-story-intro-side{max-width:600px}
+  .venue-visit-heading{grid-template-columns:1fr;gap:20px}
+  .venue-visit-heading>div:last-child p{max-width:600px}
+  .venue-detail-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .venue-detail-content{padding:24px}
+  .venue-visit-grid{grid-template-columns:1fr}
+  .venue-visit-aside{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+}
+@media(max-width:700px){
+  :root{--venue-gutter:clamp(18px,5.4vw,30px)}
+  body .cinema-header-rail .nav-pill{min-height:65px}
+  .venue-hero{min-height:max(740px,100svh);justify-content:flex-end}
+  .venue-hero-photo{inset:0 0 auto;height:clamp(350px,50vh,480px)}
+  .venue-hero-photo img{object-position:52% 44%}
+  .venue-hero-wash{background:linear-gradient(180deg,#2117134d 0%,transparent 13%,transparent 24%,#251b1840 35%,#251b18ed 49%,#251b18 56%)}
+  .venue-hero-frame{inset:77px 11px 11px;border-color:#e5b98422}
+  .venue-hero-inner{padding:clamp(265px,36vh,340px) var(--venue-gutter) 83px;margin:0}
+  .venue-hero-copy{min-width:0;width:100%;max-width:100%}
+  .venue-hero-eyebrow{font-size:10px;gap:8px;margin-bottom:14px;letter-spacing:.065em}
+  .venue-hero-title{font-size:clamp(53px,12.8vw,88px);line-height:.93;letter-spacing:-.06em}
+  .venue-hero-title>span:nth-child(2),.venue-hero-title>em{display:inline-block}
+  .venue-hero-title>em{margin-left:.16em}
+  .venue-hero-intro{font-size:15px;line-height:1.6;margin-top:15px;max-width:490px}
+  .venue-hero-actions{gap:12px 17px;margin-top:19px}
+  .venue-primary{font-size:13px;min-height:48px;padding:11px 14px;gap:10px}
+  .venue-text-link{font-size:13px}
+  .venue-hero-bottom{inset:auto var(--venue-gutter) 20px;font-size:10px}
+  .venue-photo-credit{display:none}
+  html[lang=ta] .venue-hero-title{font-size:clamp(35px,8vw,60px);line-height:1.25}
+  .venue-story-intro{padding-top:64px;padding-bottom:27px}
+  .venue-story-intro .venue-display{font-size:clamp(41px,10vw,64px)}
+  .venue-story-intro-side{font-size:16px}
+  .venue-eyebrow{font-size:10px;letter-spacing:.1em;margin-bottom:17px}
+  .venue-roots{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:26px;padding-bottom:65px}
+  .venue-city-image,.venue-roots-image,.venue-roots-caption{grid-column:1;grid-row:auto;margin:0}
+  .venue-city-image .venue-photo-mask{aspect-ratio:16/10}
+  .venue-roots-image .venue-photo-mask{aspect-ratio:4/3}
+  .venue-roots-caption{padding-top:0}
+  .venue-roots-caption span{font-size:25px}
+  .venue-roots-caption p{font-size:28px}
+  .venue-detail-heading{display:block}
+  .venue-detail-heading>p{margin-top:17px;max-width:100%;font-size:15px}
+  .venue-detail-grid{grid-template-columns:1fr;gap:0}
+  .venue-viewfinder{min-height:0;aspect-ratio:1.22}
+  .venue-detail-photo.detail-room{padding:15px}
+  .venue-view-expand{right:12px;bottom:12px;width:44px;height:44px}
+  .venue-detail-content{border-left:1px solid #c8a77955;border-top:0;padding:21px}
+  .venue-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-bottom:25px}
+  .venue-detail-tabs button{font-size:12px;min-height:46px}
+  .venue-detail-tabs button:first-child{border-top:0}
+  .venue-detail-description{min-height:0}
+  .venue-detail-description p{font-size:15px}
+  .venue-detail-controls{margin-top:10px}
+  .venue-welcome-grid{grid-template-columns:1fr;gap:35px}
+  .venue-welcome-copy>p:not(.venue-eyebrow){margin-top:18px}
+  .venue-welcome-copy .venue-welcome-last{margin-top:24px}
+  .venue-welcome-table .ba-clip{min-height:290px;height:42vh}
+  .venue-menu-inner{padding-top:65px}
+  .venue-signature-panel{padding:20px 14px}
+  #culinary .text-h2{font-size:clamp(38px,9.4vw,61px)}
+  .venue-menu-grid{gap:25px}
+  .venue-menu-grid .venue-stage-slot>div{max-width:250px}
+  .venue-visit-aside{grid-template-columns:1fr}
+  .venue-visit-grid{gap:30px}
+  .venue-visit-heading{margin-bottom:31px}
+  #reserve .venue-reservation-inner>div{padding:20px 17px}
+  html[lang=ta] .venue-display,html[lang=ta] .venue-story-intro .venue-display,html[lang=ta] .venue-detail-heading .venue-display{font-size:clamp(28px,7.4vw,49px)}
+  html[lang=ta] #culinary .text-h2{font-size:clamp(30px,7.5vw,48px)}
+}
+@media(max-width:520px){
+ .cinema-header-rail{padding-inline:16px!important}
+ .cinema-header-rail .nav-pill img{display:block;width:27px;height:27px}
+ .cinema-header-rail .nav-pill .font-brand{font-size:14px}
+ .cinema-header-rail .nav-pill>div button{min-height:38px}
+ .cinema-header-rail .nav-pill>button{height:44px;width:44px}
+ body .cinema-header-rail .nav-pill{gap:7px}
+ .cinema-header-rail .nav-pill>a:first-child{gap:7px}
+}
+@media(max-width:359px){
+ .cinema-header-rail .nav-pill img{display:none}
+ .venue-hero{min-height:max(735px,100svh)}
+ .venue-hero-actions{gap:10px 12px}
+ .venue-hero-actions .venue-primary{width:100%}
+ .venue-detail-content{padding:17px}
+ .venue-detail-description h3{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){
+ .venue-hero[data-ready] [data-hero-line],.venue-hero[data-ready] [data-hero-detail]{opacity:1}
+ .venue-detail-photo,.venue-detail-description{animation:none}
+ .venue-primary,.venue-text-link,.venue-detail button,.venue-scroll-cue svg{transition:none}
+ .venue-primary:hover,.venue-scroll-cue:hover svg{transform:none}
+}

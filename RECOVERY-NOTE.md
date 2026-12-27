@@ -1,0 +1,1 @@
+Recovered the last accessible venue-led release. Replaced the temple corridor WebP in public and compiled dist with the new generated artwork. The later five-chapter scroll-scrubbing redesign was not present in the accessible archive and is not claimed here. No fresh runtime tests were performed.

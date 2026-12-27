@@ -1,0 +1,26 @@
+{
+  "name": "marudheeswara-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Marudheeswara reservation & menu API \u2014 Express + node:sqlite. One Node service that serves /api and the built site (dist/) with SPA fallback.",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node seed.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=24.0.0 <25"
+  }
+}
