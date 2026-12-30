@@ -1,3 +1,7 @@
+# Sangam edition (30 December 2026)
+
+The official English wordmark is a vector conversion of the owner-supplied PDF; the Tamil wordmark is the owner-supplied WebP. Both retain their original background and tagline. The supplied cityscape is again the hero, with the actual restaurant dining hall as the second desktop scroll scene. The heritage chapter reuses the existing palace and jasmine illustrative images; the palace credit is displayed beside the photo.
+
 # Venue-led redesign (27 December 2026)
 
 The current hero and room studies intentionally use the restaurant interior

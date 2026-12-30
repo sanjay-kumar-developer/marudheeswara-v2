@@ -1,0 +1,124 @@
+/* Sangam: owner-supplied wordmarks, terracotta and ivory, documentary imagery.
+   Public-only: admin imports its own stylesheet. */
+:root{
+  --venue-ivory:#f4ebdc;--venue-stone:#e9dcc7;--venue-clay:#ac4327;
+  --venue-ink:#34231c;--venue-wood:#2b1c17;--venue-gold:#c7a16c;
+  --color-kumkum:#a63f25;--color-kumkum-deep:#80321e;--color-brass:#a98756;
+}
+.official-brand{display:block;object-fit:contain;max-width:100%;height:auto;background:#eedeB5}
+.official-nav-logo{width:clamp(116px,14vw,200px);max-height:59px;object-fit:contain}
+.official-sheet-logo{width:190px;max-width:76%;max-height:56px}
+.official-footer-logo{width:min(100%,300px);margin-bottom:20px}
+body .cinema-header-rail,body .cinema-header-rail.cinema-header-solid{background:#eee0bd}
+body .cinema-header-rail .nav-pill{min-height:78px}
+body .cinema-header-rail .nav-pill nav a{color:#443229!important;font-weight:600;white-space:nowrap}
+body .cinema-header-rail .nav-pill nav a[aria-current=true]{color:#a63f25!important}
+body .cinema-header-rail .nav-pill nav a span{background:#a63f25}
+body .cinema-header-rail .nav-pill [role=group]{background:#ffffff50;border-color:#986d4755}
+body .cinema-header-rail .nav-pill [role=group] button{color:#5d3827}
+body .cinema-header-rail .nav-pill [role=group] button[aria-pressed=true]{background:#a63f25;color:#fff8ea}
+body .cinema-header-rail .nav-pill .btn-primary{background:#a63f25;color:#fff8ea;border-color:#a63f25}
+body .cinema-header-rail .nav-pill>button{color:#753b27;border-color:#99603d88}
+.cinema-progress{height:3px;background:#ac43271f}.cinema-progress-fill{background:#b64b29}
+
+/* Scroll-driven threshold: two photographic layers, no canvas or video seeking.
+   Sticky is limited to desktop/fine pointers; all text stays in the normal DOM. */
+.sangam-hero{position:relative;background:#261914;color:#fff4e4;isolation:isolate}
+.sangam-stage{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden}
+.sangam-media,.sangam-shade{position:absolute;inset:0;pointer-events:none}
+.sangam-city{z-index:-4}.sangam-room{z-index:-3;opacity:0}
+.sangam-media img{width:100%;height:100%;object-fit:cover;display:block;object-position:64% center}
+.sangam-room img{object-position:center}
+.sangam-shade{z-index:-2;background:linear-gradient(90deg,#211712e8 0%,#211712ca 25%,#21171283 44%,#21171213 75%),linear-gradient(0deg,#211712d0,transparent 28%,transparent 75%,#21171240)}
+.sangam-hero-inner{padding-top:135px;padding-bottom:112px}
+.sangam-hero-copy{max-width:680px}
+.sangam-place{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:27px;color:#f4d3a5;font-weight:600}
+.sangam-title{font-family:var(--font-display);font-weight:450;font-size:clamp(58px,7.6vw,123px);line-height:.96;letter-spacing:-.058em;margin:0 0 26px}
+.sangam-title em{font-weight:390;color:#f4d7a0;font-style:italic}
+.sangam-tagline{font-size:clamp(17px,2vw,25px);color:#f6d49a;letter-spacing:.045em;font-weight:550;border-left:2px solid #c7a16c;padding-left:14px}
+.sangam-intro{max-width:470px;line-height:1.7;font-size:clamp(15px,1.4vw,19px);color:#fff1e0;margin-top:18px}
+.sangam-hero-bottom{position:absolute;inset:auto var(--venue-gutter) 25px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f3ddbe}
+.sangam-captions{display:grid;justify-items:end;font-weight:550}.sangam-captions span{grid-area:1/1}.sangam-room-caption{opacity:0}
+html[lang=ta] .sangam-title{font-family:'Noto Serif Tamil',serif;font-size:clamp(40px,5.5vw,84px);line-height:1.26;letter-spacing:-.025em}
+html[lang=ta] .sangam-title em{font-style:normal}
+@media(min-width:900px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .sangam-hero{min-height:155svh}
+  .sangam-stage{position:sticky;top:0;height:100svh;min-height:0}
+}
+@media(max-height:690px) and (min-width:900px){
+  .sangam-title{font-size:clamp(46px,6vw,86px);margin-bottom:14px}
+  .sangam-place{margin-bottom:13px}.sangam-intro{margin-top:12px}.sangam-hero-inner{padding-block:95px 65px}
+  .sangam-hero-copy .venue-hero-actions{margin-top:17px}
+}
+
+/* Editorial heritage between the city and interior studies. */
+.venue-story-intro .venue-display{font-size:clamp(43px,6vw,92px)}
+.sangam-culture{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.75fr);gap:clamp(24px,7vw,110px);padding-bottom:clamp(72px,10vw,145px);align-items:start}
+.sangam-culture figure{margin:0;min-width:0}
+.sangam-culture-wide .venue-photo-mask{aspect-ratio:1.42}
+.sangam-culture .sangam-culture-small{margin-top:clamp(28px,13vw,190px)}
+.sangam-culture-small .venue-photo-mask{aspect-ratio:4/5}
+.sangam-culture figcaption{padding-top:20px;border-top:2px solid #a84327;margin-top:12px}
+.sangam-culture h3{font-family:var(--font-display);font-weight:450;font-size:clamp(25px,3vw,44px);line-height:1.08;margin-bottom:12px}
+.sangam-culture p{color:#604b3d;font-size:16px;line-height:1.65;max-width:580px}
+.sangam-culture figcaption a{display:inline-block;font-size:11px;margin-top:9px;color:#76533e;text-decoration:underline}
+.venue-welcome{background:#37221a}
+.venue-welcome::before{background:radial-gradient(ellipse at 95% 45%,#77513b66,transparent 65%),linear-gradient(120deg,#2d1c17,#4b3025)}
+.venue-welcome-copy .venue-welcome-tamil{font-size:clamp(29px,4vw,59px);color:#e9ba83}
+.venue-welcome-table{border-color:#e4bb8370}
+#culinary{background:#f4ebdc}
+.venue-signature-panel{background:transparent!important;border:0!important;padding:0!important;color:var(--venue-ink)}
+.venue-signature-title{color:var(--venue-ink)!important}
+.venue-signature-panel .signature-track article{background:#efe0c8;border:0;color:var(--venue-ink)}
+.venue-signature-panel .signature-track article h3{color:#34231c}.venue-signature-panel .signature-track article p{color:#655144}
+.venue-signature-panel .signature-track article .signature-plate-image>div.pointer-events-none{display:none}
+.venue-signature-panel .signature-track article>div:last-child{padding-inline:3px}
+@media(min-width:900px){
+  .venue-signature-panel .signature-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,78px);overflow:visible;scroll-snap-type:none;align-items:start}
+  .venue-signature-panel .signature-track article{width:100%;height:auto;max-height:none;min-height:0;background:transparent}
+  .venue-signature-panel .signature-track article:nth-child(even){margin-top:clamp(40px,8vw,125px)}
+  .venue-signature-panel .signature-track article .signature-plate-image{aspect-ratio:1.35;flex:none}
+  .sangam-signature-controls,.sangam-signature-hint{display:none}
+}
+.sangam-intro-curtain .intro-panel-left,.sangam-intro-curtain .intro-panel-right{animation-duration:.72s;animation-delay:1.45s}
+.sangam-curtain{position:absolute;inset-block:0;width:50.2%;background:
+  linear-gradient(90deg,#29100c55 0%,#e68d5a24 50%,#1a0806a0 100%),
+  repeating-linear-gradient(90deg,#350f0b 0%,#6e2820 6%,#8d392a 11%,#461710 17%,#350f0b 23%);
+  box-shadow:inset 0 0 60px #170705b0;will-change:transform;pointer-events:none;
+}
+.sangam-curtain-left{left:0;border-right:2px solid #bd8c4c;animation:sangam-curtain-left .85s cubic-bezier(.66,0,.22,1) .48s both}
+.sangam-curtain-right{right:0;border-left:2px solid #bd8c4c;animation:sangam-curtain-right .85s cubic-bezier(.66,0,.22,1) .48s both}
+@keyframes sangam-curtain-left{to{transform:translate3d(-101%,0,0)}}
+@keyframes sangam-curtain-right{to{transform:translate3d(101%,0,0)}}
+.sangam-intro-curtain .intro-brand-lite{animation-duration:1.82s}
+.sangam-intro-logo{width:min(72vw,370px);height:auto;box-shadow:0 12px 44px #140a0690}
+@media(max-width:899px),(pointer:coarse){
+  .sangam-stage{min-height:max(660px,100svh)}
+  .sangam-hero-inner{padding-top:clamp(230px,44svh,440px);padding-bottom:90px}
+  .sangam-media img{object-position:66% center}
+  .sangam-city{inset:0 0 auto;height:57%}
+  .sangam-shade{background:linear-gradient(180deg,#24191228 0%,transparent 23%,#2419121a 34%,#261914 57%,#261914 100%)}
+  .sangam-title{font-size:clamp(47px,10.7vw,84px);line-height:1;letter-spacing:-.045em}
+  .sangam-place{font-size:10px;margin-bottom:16px;letter-spacing:.06em}
+  .sangam-title{margin-bottom:18px}.sangam-tagline{font-size:18px}.sangam-intro{font-size:15px;margin-top:13px}
+  .sangam-hero-bottom{inset:auto var(--venue-gutter) 19px;font-size:10px}
+  .sangam-captions{display:none}
+  html[lang=ta] .sangam-title{font-size:clamp(32px,7.7vw,65px);line-height:1.3}
+}
+@media(max-width:700px){
+  body .cinema-header-rail .nav-pill{min-height:65px;gap:7px;padding:6px 0}
+  .official-nav-logo{width:clamp(109px,37vw,190px)}
+  .sangam-culture{grid-template-columns:1fr;gap:36px}
+  .sangam-culture .sangam-culture-small{margin-top:0}
+  .sangam-culture-small .venue-photo-mask{aspect-ratio:1.4}
+  .venue-signature-panel .signature-track article{height:auto;max-height:none;min-height:0}
+  .venue-signature-panel .signature-track article .signature-plate-image{aspect-ratio:1.1;flex:none}
+}
+@media(prefers-reduced-motion:reduce){.sangam-hero{min-height:auto}.sangam-stage{position:relative;min-height:100svh;height:auto}.sangam-media img{transform:none!important}.sangam-curtain{animation:none}}
+/* Override the previous mobile rule that hid the old circular mark. */
+body .cinema-header-rail .nav-pill img.official-nav-logo{display:block;height:auto;width:clamp(116px,14vw,200px)}
+@media(max-width:700px){
+  body .cinema-header-rail .nav-pill img.official-nav-logo{width:clamp(109px,37vw,190px);height:auto;max-height:53px}
+}
+.sangam-signature-controls .signature-arrow{color:#6c3925;border-color:#a98756}
+.sangam-signature-controls .signature-arrow:hover{background:#e7d8bd}

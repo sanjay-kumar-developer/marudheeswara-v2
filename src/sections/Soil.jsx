@@ -18,6 +18,11 @@ function experienceStory(root, desktop) {
   const roots=root.querySelector('.venue-roots')
   enter(roots,roots.querySelectorAll('[data-arrive]'),{stagger:.11})
   roots.querySelectorAll('[data-drift]').forEach(img=>photoDrift(img,desktop,3))
+  const culture=root.querySelector('.sangam-culture')
+  culture.querySelectorAll('figure').forEach(figure => {
+    enter(figure, figure.querySelectorAll('[data-arrive]'), {y:22, start:'top 90%'})
+    photoDrift(figure.querySelector('img'),desktop,3)
+  })
   const detail=root.querySelector('.venue-detail')
   enter(detail,detail.querySelectorAll('[data-arrive]'),{stagger:.12,y:20})
   if(desktop) {
@@ -37,8 +42,8 @@ export default function Soil(){
   return <section id="soil" className="venue-story" ref={ref} aria-labelledby="venue-story-title">
     <div className="venue-story-intro venue-wrap">
       <div data-arrive>
-        <p className="venue-eyebrow"><span className="venue-line"/>{ta?'மருதீஸ்வராவின் அனுபவம்':'The Marudheeswara experience'}</p>
-        <h2 id="venue-story-title" className="venue-display">{ta?<>மதுரை.<br/><em>ஒரு உணர்வு.</em></>:<>More than a meal.<br/><em>A feeling of home.</em></>}</h2>
+        <p className="venue-eyebrow"><span className="venue-line"/>{ta?'மதுரையின் மண்ணும் மரபும்':'Tradition & heritage'}</p>
+        <h2 id="venue-story-title" className="venue-display">{ta?<>மண்ணின் கதைகள்.<br/><em>மரபின் அழகு.</em></>:<>A city of stories.<br/><em>A room that remembers.</em></>}</h2>
       </div>
       <div data-arrive className="venue-story-intro-side">
         <p>{ta?'மதுரையின் மரபு உணவில் மட்டும் இல்லை. கலை, கட்டிட வடிவம், ஒளி, மனிதர்களின் அன்பு ஆகியவற்றிலும் அது வாழ்கிறது. அந்த உணர்வுக்கு மருதீஸ்வராவில் ஒரு இடம் இருக்கிறது.':'Madurai’s heritage is more than its cuisine. It lives in its art, its architecture, its light and the warmth of its people. At Marudheeswara, that feeling has a place at the table.'}</p>
@@ -54,6 +59,16 @@ export default function Soil(){
         <figcaption>{ta?'மருதீஸ்வரா · கலை நிறைந்த உணவுக்கூடம்':'Marudheeswara · A room shaped by culture'}</figcaption>
       </figure>
       <div className="venue-roots-caption" data-arrive><span lang="ta">மண்ணின் மணம்</span><p>{ta?'பழமையின் நினைவும் இன்றைய அழகும் சந்திக்கும் இடம்.':'The memory of the old city, in a contemporary room.'}</p></div>
+    </div>
+    <div className="sangam-culture venue-wrap">
+      <figure className="sangam-culture-wide">
+        <div className="venue-photo-mask"><img src="/images/pillars-hall-1400.webp" srcSet="/images/pillars-hall-800.webp 800w, /images/pillars-hall-1400.webp 1400w" sizes="(min-width:900px) 56vw, 100vw" width="1400" height="900" alt={ta?'திருமலை நாயக்கர் மஹாலின் தூண்களும் கூரையும்':'Pillars and ceiling of Thirumalai Nayakkar Mahal, Madurai'} loading="lazy" decoding="async"/></div>
+        <figcaption data-arrive><h3>{ta?'கல்லில் ஒரு கதை':'Architecture as memory'}</h3><p>{ta?'மதுரையின் தூண்கள், வளைவுகள், கைவினை — இன்றும் அழகுக்கு ஒரு மொழியாக இருக்கின்றன.':'The city’s columns, arches and craftsmanship are a language of beauty that endures.'}</p><a href="https://commons.wikimedia.org/wiki/File:S-TN-23_Thirumalai_Naicker_Palace_Pillars_and_Ceiling_Perspective.jpg" target="_blank" rel="noreferrer">Madhuranthakan Jagadeesan · CC BY-SA 4.0</a></figcaption>
+      </figure>
+      <figure className="sangam-culture-small">
+        <div className="venue-photo-mask"><img src="/images/jasmine-800.webp" width="800" height="800" alt={ta?'மல்லிகை மலர்கள்':'Jasmine flowers'} loading="lazy" decoding="async"/></div>
+        <figcaption data-arrive><h3>{ta?'மண்ணின் மணம்':'The fragrance of home'}</h3><p>{ta?'மல்லிகையின் மணமும் அன்றாட வாழ்வின் அன்பும் மதுரையின் நினைவுகள்.':'Jasmine and the warmth of everyday life evoke memories of Madurai.'}</p></figcaption>
+      </figure>
     </div>
     <div className="venue-detail" id="interiors">
       <div className="venue-wrap venue-detail-heading" data-arrive>

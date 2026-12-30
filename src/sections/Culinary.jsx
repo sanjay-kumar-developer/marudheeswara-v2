@@ -101,7 +101,7 @@ export default function Culinary() {
               <div>
                 <Reveal as="h3" className="venue-signature-title text-jasmine">{t.culinary.signature.label}</Reveal>
               </div>
-              <p className="hidden items-center gap-2 pb-2 text-xs font-semibold tracking-[0.22em] text-sand/70 uppercase lg:flex">
+              <p className="hidden items-center gap-2 pb-2 text-xs font-semibold tracking-[0.22em] text-sand/70 uppercase sangam-signature-hint">
                 {t.culinary.signature.hint}
                 <MoveRight size={15} className="animate-pulse-soft" aria-hidden="true" />
               </p>
@@ -583,7 +583,7 @@ function SignatureRail() {
           )
         })}
       </div>
-      {plates.length > 1 && <div className="flex justify-end gap-2"><button type="button" className="signature-arrow" onClick={() => moveRail(-1)} aria-label={lang === 'ta' ? 'முந்தைய உணவு' : 'Previous signature dish'}><ChevronLeft size={20}/></button><button type="button" className="signature-arrow" onClick={() => moveRail(1)} aria-label={lang === 'ta' ? 'அடுத்த உணவு' : 'Next signature dish'}><ChevronRight size={20}/></button></div>}
+      {plates.length > 1 && <div className="sangam-signature-controls flex justify-end gap-2"><button type="button" className="signature-arrow" onClick={() => moveRail(-1)} aria-label={lang === 'ta' ? 'முந்தைய உணவு' : 'Previous signature dish'}><ChevronLeft size={20}/></button><button type="button" className="signature-arrow" onClick={() => moveRail(1)} aria-label={lang === 'ta' ? 'அடுத்த உணவு' : 'Next signature dish'}><ChevronRight size={20}/></button></div>}
     </div>
   )
 }

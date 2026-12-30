@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X, Phone } from 'lucide-react'
 import { site } from '../data/site'
+import BrandLogo from './BrandLogo'
 import { useLang } from '../i18n/hooks'
 import { getLenis, scrollToTarget, ScrollTrigger } from '../lib/scroll'
 import { useSiteData } from '../hooks/useSiteData'
@@ -135,19 +136,7 @@ export default function Header() {
             className="group flex shrink-0 items-center gap-2.5 py-0.5 text-jasmine"
             aria-label={site.name.en}
           >
-            <img
-              src="/icons/logo-128.png"
-              alt=""
-              width="30"
-              height="30"
-              className="h-[30px] w-[30px] rounded-full ring-1 ring-brass/30 transition-transform duration-500 group-hover:scale-[1.04]"
-            />
-            <span className="leading-none">
-              <span className="font-brand block text-[15.5px] leading-none tracking-tight xl:text-[16.5px]">{site.name.en}</span>
-              <span className="mt-[4px] hidden text-[8.5px] leading-none tracking-[0.08em] text-sand/80 md:block" lang="ta">
-                {site.name.ta}
-              </span>
-            </span>
+            <BrandLogo lang={lang} className="official-nav-logo" />
           </a>
 
           <span
@@ -239,7 +228,7 @@ export default function Header() {
         {...(menuOpen ? {} : { inert: true, 'aria-hidden': true })}
       >
         <div className="flex h-[68px] items-center justify-between px-4 sm:px-6">
-          <span className="font-brand text-lg text-jasmine">{site.name.en}</span>
+          <BrandLogo lang={lang} className="official-sheet-logo" />
           <button
             type="button"
             onClick={() => setMenuOpen(false)}

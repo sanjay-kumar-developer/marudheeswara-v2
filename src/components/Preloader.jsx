@@ -1,16 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { getLenis, prefersReducedMotion } from '../lib/scroll'
+import BrandLogo from './BrandLogo'
 import { site } from '../data/site'
 import { useLang } from '../i18n/hooks'
 
 /**
- * Temple entrance, 2.25 s: the original corridor is a single locally rendered
- * WebP. Two clipped halves slide apart with CSS transforms; the only other
+ * Temple entrance, 2.17 s: the original corridor is a single locally rendered
+ * WebP. Velvet-like CSS curtains open, then two clipped corridor halves slide apart using CSS transforms; the only other
  * animations are opacity and a small title translation. No animated SVG DOM,
  * filters, particles, giant zooms, WebGL, or per-frame JS.
  */
 const SESSION_KEY = 'mrw-intro-played'
-const MAX_DURATION = 2600
+const MAX_DURATION = 2450
 
 function shouldPlay() {
   if (prefersReducedMotion()) return false
@@ -24,7 +25,7 @@ function markPlayed() {
 }
 
 export default function Preloader({ onDone, onExit }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [play] = useState(shouldPlay)
   const [finished, setFinished] = useState(false)
   const rootRef = useRef(null)
@@ -88,19 +89,17 @@ export default function Preloader({ onDone, onExit }) {
 
   if (!play || finished) return null
   return (
-    <div ref={rootRef} className="intro-root intro-lightweight fixed inset-0 z-[100] overflow-hidden select-none" role="dialog" aria-modal="true" aria-label={site.name.en}>
+    <div ref={rootRef} className="intro-root intro-lightweight sangam-intro-curtain fixed inset-0 z-[100] overflow-hidden select-none" role="dialog" aria-modal="true" aria-label={site.name.en}>
       <div className="intro-panel intro-panel-left" aria-hidden="true">
         <img src="/images/intro-corridor.webp" width="1440" height="900" alt="" fetchPriority="high" draggable="false" />
       </div>
       <div className="intro-panel intro-panel-right" aria-hidden="true">
         <img src="/images/intro-corridor.webp" width="1440" height="900" alt="" fetchPriority="high" draggable="false" />
       </div>
+      <div className="sangam-curtain sangam-curtain-left" aria-hidden="true" />
+      <div className="sangam-curtain sangam-curtain-right" aria-hidden="true" />
       <div className="intro-brand-lite">
-        <img src="/icons/logo-256.webp" alt="" width="96" height="96" className="intro-logo-lite" />
-        <p className="intro-name-lite font-brand">{site.name.en}</p>
-        <span className="intro-rule-lite" aria-hidden="true" />
-        <p className="intro-tamil-lite" lang="ta">{site.name.ta}</p>
-        <p className="intro-area-lite">{site.area.en}</p>
+        <BrandLogo lang={lang} className="sangam-intro-logo" />
       </div>
       <div className="intro-skip-lite">
         <button type="button">{t.common.skipIntro}</button>

@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { ArrowUp, Phone, MapPin } from 'lucide-react'
+import BrandLogo from './BrandLogo'
 import { site } from '../data/site'
 import { useLang, useL } from '../i18n/hooks'
 import { useSiteData } from '../hooks/useSiteData'
@@ -60,10 +61,7 @@ export default function Footer() {
         <div className="cinema-footer-grid grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
           {/* wordmark */}
           <div>
-            <p className="font-brand text-3xl tracking-tight md:text-4xl">{site.name.en}</p>
-            <p className="mt-1 text-sm text-sand" lang="ta">
-              {site.name.ta}
-            </p>
+            <BrandLogo lang={lang} className="official-footer-logo" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand/80">{t.footer.tagline}</p>
           </div>
 
