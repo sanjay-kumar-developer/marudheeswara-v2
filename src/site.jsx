@@ -18,6 +18,7 @@ import '@fontsource/mukta-malar/600.css'
 import './index.css'
 import './cinema.css'
 import './ambience.css'
+import './sangam.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -220,3 +220,10 @@
   persist inside the existing SQLite database.
 - Marked example slides as previews, with a one-time seed marker and a
   canvas-free native reduced-motion rail.
+
+## Sangam edition — 30 December 2026
+
+- Added the owner's official primary English (vector conversion of the supplied PDF) and Tamil wordmarks to the header, footer and curtain intro; retained the official “A Sangam of Flavours” tagline.
+- Replaced the hero with a responsive Madurai skyline and desktop scroll-driven dissolve into the actual restaurant interior. Touch and reduced-motion visitors get an ordinary photographic entrance.
+- Expanded the heritage chapter with architectural and jasmine imagery, made the hospitality chapter warmer, and gave featured dishes a staggered desktop editorial layout. Existing menu, order, booking, promotions, reviews and admin data flows remain unchanged.
+- Restored a short original two-stage curtain entrance using compositor transforms only; keeps session-once, skip, Escape, reduced-motion and timeout behavior.
