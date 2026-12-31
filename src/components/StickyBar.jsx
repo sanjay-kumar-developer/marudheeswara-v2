@@ -15,7 +15,7 @@ export default function StickyBar(){
   const [visible,setVisible]=useState(false)
   useEffect(()=>{
     let frame=0
-    const update=()=>{if(frame)return;frame=requestAnimationFrame(()=>{setVisible(window.scrollY>window.innerHeight*.85);frame=0})}
+    const update=()=>{if(frame)return;frame=requestAnimationFrame(()=>{setVisible(window.scrollY>(document.querySelector('#soil')?.offsetTop??window.innerHeight)-120);frame=0})}
     window.addEventListener('scroll',update,{passive:true})
     update()
     return()=>{window.removeEventListener('scroll',update);if(frame)cancelAnimationFrame(frame)}

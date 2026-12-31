@@ -6,11 +6,13 @@
 export const en = {
   lang: 'en',
   nav: {
-    story: 'The Experience',
+    gallery: 'Gallery',
+    reviews: 'Reviews',
+    story: 'Heritage',
     hospitality: 'Hospitality',
-    menu: 'Menu',
+    menu: 'Cuisine',
     updates: 'What’s on',
-    beyond: 'Your Visit',
+    beyond: 'Visit Us',
     reserve: 'Reserve a Table',
     whatsapp: 'WhatsApp Us',
     openMenu: 'Open menu',
@@ -100,10 +102,10 @@ export const en = {
   },
   culinary: {
     label: 'The vegetarian table',
-    titleA: 'Food with roots.',
-    titleB: 'Flavours for today.',
-    sub: 'Explore familiar Tamil favourites and contemporary vegetarian flavours. Choose a category, discover dishes and build your selection.',
-    sampleNote: 'Sample menu — dishes and prices are illustrative until confirmed.',
+    titleA: 'From the kitchen',
+    titleB: 'to your table',
+    sub: 'A crisp dosa for the traditionalist. A contemporary twist for the curious. Pick a plate for everyone at your table.',
+    sampleNote: 'Sample menu · Illustrative photography',
     filterHint: 'Filter by kitchen',
     filter: {
       all: 'All plates',

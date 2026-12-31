@@ -7,7 +7,9 @@
 export const ta = {
   lang: 'ta',
   nav: {
-    story: 'அனுபவம்',
+    gallery: 'காட்சிகள்',
+    reviews: 'கருத்துகள்',
+    story: 'மரபு',
     hospitality: 'விருந்தோம்பல்',
     menu: 'உணவுப் பட்டியல்',
     updates: 'நிகழ்வுகள்',

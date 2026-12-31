@@ -8,7 +8,7 @@ import { getLenis } from '../lib/scroll'
  * trapped and restored. Images crossfade via a simple key change + CSS.
  */
 export default function Lightbox({ photos, index, onClose, onNavigate }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const dialogRef = useRef(null)
   const prevFocus = useRef(null)
   const touchStart = useRef(null)
@@ -70,7 +70,7 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label={photo.caption?.en}
+      aria-label={photo.caption?.[lang] ?? photo.caption?.en}
       tabIndex={-1}
       className="fixed inset-0 z-[92] flex flex-col bg-night/96 backdrop-blur-sm outline-none"
       data-lenis-prevent
@@ -99,8 +99,8 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
           src={photo.image.src2}
           width={photo.image.w > 800 ? 1400 : photo.image.w}
           height={photo.image.h}
-          alt={photo.image.alt?.en || ''}
-          lang="en"
+          alt={photo.image.alt?.[lang] || ''}
+          lang={lang}
           className="img-grade max-h-[70dvh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
           style={{ animation: 'lightbox-in 0.5s cubic-bezier(0.16,1,0.3,1)' }}
         />
@@ -126,7 +126,7 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
 
       {/* caption */}
       <p className="px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-sm text-sand sm:pb-6">
-        {photo.caption?.[document.documentElement.lang] ?? photo.caption?.en}
+        {photo.caption?.[lang] ?? photo.caption?.en}
       </p>
 
       <style>{`

@@ -31,10 +31,9 @@ export function initScroll() {
   const reduced = prefersReducedMotion()
   if (reduced) return null
   lenis = new Lenis({
-    // 0.08 lerp = the "buttery" float: close enough to track the wheel without
-    // lag, far enough to glide. (0.1 felt urgent; 0.07 starts to drag.)
+    // A shorter glide keeps up with quick section changes.
     autoRaf: false,
-    lerp: 0.085,
+    lerp: 0.115,
     smoothWheel: !reduced, // native feel when reduced motion is set
     syncTouch: false, // touch stays native everywhere
     wheelMultiplier: 1,
@@ -69,7 +68,7 @@ export function scrollToTarget(target, { offset = -84 } = {}) {
   const el = typeof target === 'string' ? document.querySelector(target) : target
   if (!el) return
   if (lenis && !prefersReducedMotion()) {
-    lenis.scrollTo(el, { offset, duration: 1.35 })
+    lenis.scrollTo(el, { offset, duration: 0.85 })
   } else {
     const y = el.getBoundingClientRect().top + window.scrollY + offset
     window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })

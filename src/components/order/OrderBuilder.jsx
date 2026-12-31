@@ -5,7 +5,7 @@ import { useLang, useL } from '../../i18n/hooks'
 import { useSiteData } from '../../hooks/useSiteData'
 import { getLenis, scrollToTarget } from '../../lib/scroll'
 import { WhatsAppGlyph } from '../Glyphs'
-import { whatsappLink, buildOrderMessage } from '../../lib/whatsapp'
+import { configuredWhatsappNumber, whatsappLink, buildOrderMessage } from '../../lib/whatsapp'
 
 /* ------------------------------------------------------------------ */
 /*  Floating pill — "Your selection · N"                               */
@@ -101,13 +101,14 @@ export function OrderDrawer({ open, onClose }) {
     })
     .filter(Boolean)
 
+  const destination = configuredWhatsappNumber(config?.contact?.whatsapp)
   const send = () => {
     const message = buildOrderMessage(rows, t.order.messageIntro)
-    window.open(whatsappLink(message, config?.contact?.whatsapp || undefined), '_blank', 'noopener')
+    window.open(whatsappLink(message, destination || ''), '_blank', 'noopener')
   }
 
   return (
-    <div className={`fixed inset-0 z-[88] ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open}>
+    <div className={`fixed inset-0 z-[88] ${open ? '' : 'pointer-events-none'}`} aria-hidden={!open} inert={!open}>
       {/* backdrop */}
       <div
         onClick={onClose}
@@ -199,7 +200,7 @@ export function OrderDrawer({ open, onClose }) {
             <div className="space-y-3 border-t border-brass/20 px-6 py-5">
               <button type="button" onClick={send} className="btn-base btn-primary w-full">
                 <WhatsAppGlyph size={16} />
-                {t.order.send} · {count}
+                {destination?t.order.send:(t.lang==='ta'?'பட்டியலைப் பகிர்':'Share selection')} · {count}
               </button>
               <button
                 type="button"

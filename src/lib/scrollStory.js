@@ -15,7 +15,7 @@ export function useScrollStory(ref, build, revision = '') {
       wide: '(min-width: 768px)',
     }, context => {
       if (!context.conditions.animate) return
-      build(ref.current, context.conditions.desktop)
+      return build(ref.current, context.conditions.desktop)
     })
     return () => mm.revert()
     // Build callbacks are module scoped; revision is the layout/content key.

@@ -1,0 +1,308 @@
+.gold-dust {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 12;
+  contain: strict;
+}
+.gold-dust i {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: #ffdc83;
+  box-shadow:
+    0 0 2px #a85810,
+    0 0 9px #ffb225bb;
+  opacity: 0;
+  animation: lift linear infinite;
+}
+.gold-dust i:nth-child(3n) {
+  background: #d88b32;
+}
+.gold-dust i:nth-child(5n) {
+  filter: blur(1px);
+}
+.gold-dust.still i {
+  animation-play-state: paused;
+}
+#feast .tasting {
+  --diameter: 104vw;
+  --dish: 16vw;
+  --focus: -46deg;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: max(90svh, 52vw, 624px);
+  padding: 96px 0 112px 7vw;
+  background-image:
+    radial-gradient(ellipse at 80% 45%, #ffffff12, transparent 60%),
+    linear-gradient(155deg, transparent, #1b050554);
+  transition: background-color 0.7s;
+  isolation: isolate;
+}
+.wheel-base {
+  position: absolute;
+  top: 102%;
+  left: 90%;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  touch-action: pan-y;
+  user-select: none;
+}
+.wheel-wood {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, #ac6b230e 0 1px, transparent 2px 5px),
+    radial-gradient(circle at 35% 24%, #fff3d3, #e9c68d 58%, #cca56d);
+  box-shadow:
+    inset 0 0 0 4px #fff5d4,
+    inset 0 0 0 8px #ac723baa,
+    inset 0 0 80px #9a571d55,
+    0 0 55px #24070070;
+}
+.wheel-wood:after {
+  content: '';
+  position: absolute;
+  inset: 28%;
+  border: 1px solid #b3804566;
+  border-radius: 50%;
+  outline: 4px double #c8a36d;
+  outline-offset: 12px;
+}
+.wheel-letter {
+  position: absolute;
+  inset: 25%;
+  width: 50%;
+  height: 50%;
+  fill: #85532199;
+  font: 600 12px var(--poster);
+  letter-spacing: 2px;
+}
+.wheel-orbit {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--turn) + var(--focus)));
+  transition: transform 0.76s cubic-bezier(0.22, 0.76, 0.2, 1);
+}
+.spoke {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  height: 34%;
+  width: 0;
+  transform-origin: bottom;
+}
+.little-dish {
+  width: var(--dish);
+  height: var(--dish);
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #915420, #fff9bb 30%, #9f5816 58%, #ffdd81 80%, #9c540c);
+  padding: calc(var(--dish) * 0.032);
+  box-shadow:
+    0 0 0 3px #fff1ce,
+    0 0 0 4px #85552388,
+    0 8px 20px #4b22075c;
+  scale: 0.9;
+}
+.little-dish span {
+  display: block;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: inset 0 0 12px #4d2004;
+}
+.little-dish span:before {
+  content: '';
+  position: absolute;
+  width: 510%;
+  height: 510%;
+  left: 50%;
+  top: 50%;
+  translate: calc(-1 * var(--x)) calc(-1 * var(--y));
+  background: url('/poster/thali.webp') center/cover;
+}
+#main .little-dish {
+  transition:
+    scale 0.58s,
+    box-shadow 0.58s;
+}
+.little-dish[aria-pressed='true'] {
+  scale: 1.11;
+  box-shadow:
+    0 0 0 4px #ffefae,
+    0 0 0 9px #962e13,
+    0 0 0 11px #ffcc63,
+    0 14px 36px #57200480;
+}
+.little-dish:hover {
+  scale: 1.02;
+}
+#feast .tasting-copy {
+  position: relative;
+  width: 33vw;
+  max-width: unset;
+  text-align: left;
+}
+#feast .tasting-copy h2 {
+  font-size: 5.25vw;
+  margin: 24px 0 16px;
+}
+html:lang(ta) #feast .tasting-copy h2 {
+  font-size: 3.4vw;
+}
+.flavour-text {
+  min-height: max(21vw, 280px);
+}
+#feast .flavour-nav {
+  margin-top: 8px;
+  gap: 16px;
+  justify-content: flex-start;
+  font-variant-numeric: tabular-nums;
+}
+#feast .tasting-copy .small-caps {
+  justify-content: flex-start;
+  letter-spacing: 0.12em;
+}
+#feast .page-turn {
+  animation: bowl-in 0.46s ease-out both;
+}
+@keyframes bowl-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (max-width: 900px), (max-aspect-ratio: 11/10) {
+  #feast .tasting {
+    --diameter: min(176vw, 1050px);
+    --dish: min(38vw, 224px);
+    --focus: 0deg;
+    display: block;
+    padding: 64px 24px 0;
+    min-height: 0;
+  }
+  #feast .tasting-copy {
+    width: 100%;
+    text-align: center;
+    max-width: 520px;
+    margin: auto;
+  }
+  #feast .tasting-copy h2 {
+    font-size: clamp(36px, 10vw, 68px);
+    margin: 16px 0 8px;
+  }
+  html:lang(ta) #feast .tasting-copy h2 {
+    font-size: clamp(25px, 7vw, 44px);
+  }
+  #feast .tasting-copy .small-caps,
+  #feast .flavour-nav {
+    justify-content: center;
+  }
+  #feast .tasting-copy .small-caps {
+    font-size: 13px;
+    gap: 8px;
+    letter-spacing: 0.08em;
+  }
+  #feast .tasting-copy .page-turn p {
+    line-height: 1.45;
+    font-size: 16px;
+    margin: auto;
+  }
+  #feast .flavour-nav {
+    margin-top: 16px;
+    gap: 16px;
+  }
+  .flavour-text {
+    min-height: 164px;
+  }
+  .wheel-base {
+    left: 50%;
+    top: auto;
+    bottom: calc(var(--diameter) * -1 + min(38vw, 226px) + clamp(152px, 31vw, 184px) + env(safe-area-inset-bottom));
+    translate: -50% 0;
+  }
+  #feast .tasting-copy {
+    padding-bottom: calc(min(38vw, 226px) + clamp(152px, 31vw, 184px) + 40px + env(safe-area-inset-bottom));
+  }
+  .gold-dust i:nth-child(even) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-dust {
+    display: none;
+  }
+  #feast .page-turn {
+    animation: none;
+  }
+  #feast .wheel-orbit,
+  #feast .tasting {
+    transition: none;
+  }
+}
+
+#feast .poster-intro {
+  min-height: max(632px, 88svh);
+}
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  #feast .print-heading {top: 13%}
+  #feast .print-heading h2 {font-size:min(11vw,16svh)}
+  html:lang(ta) #feast .print-heading h2 {font-size:min(7vw,9svh)}
+  #feast .cover-plate {top: 63%}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lamp-wash {
+    position:absolute;
+    top:4%;
+    left:-18%;
+    width:clamp(320px,56vw,900px);
+    aspect-ratio:1;
+    background:radial-gradient(ellipse,#ffbc4152, #ff9a1520 41%, transparent 70%);
+    animation:lantern-drift 10s ease-in-out infinite alternate;
+  }
+  .lamp-wash.second-glow {
+    left:auto;
+    right:-20%;
+    top:32%;
+    animation:lantern-drift 13s -6s ease-in-out infinite alternate-reverse;
+    background:radial-gradient(ellipse,#ffcf7952,#f0972720 42%,transparent 70%);
+  }
+  .malli-petal {
+    position:absolute;
+    top:-4%;
+    aspect-ratio:0.54;
+    border-radius:88% 12% 76% 24% / 74% 20% 80% 26%;
+    background:linear-gradient(115deg,#ffe8ab 10%,#fffcde 49%,#e3a646 56%,#fff6d5 78%);
+    box-shadow:0 1px 3px #a3672833;
+    animation:malli-fall linear infinite;
+  }
+  .wheel-letter {animation:leaf-script 54s linear infinite}
+  .gold-dust.still > *, #main.quiet .wheel-letter, .tasting:not(.nearby) .wheel-letter {
+    animation-play-state:paused;
+  }
+}
+@media(max-width:760px){
+  .malli-petal:nth-of-type(3n){display:none}
+}
+@keyframes lantern-drift{
+  from{transform:translate3d(-6%, -18%,0) scale(.82);opacity:.45}
+  to{transform:translate3d(12%,42%,0) scale(1.12);opacity:.94}
+}
+@keyframes malli-fall{
+  0%{transform:translate3d(0,0,0) rotate(0);opacity:0}
+  18%{transform:translate3d(var(--breeze),19vh,0) rotate(82deg) scaleX(.65);opacity:.72}
+  42%{transform:translate3d(0,45vh,0) rotate(176deg);opacity:.4}
+  68%{transform:translate3d(var(--breeze),72vh,0) rotate(287deg) scaleX(.48);opacity:.68}
+  100%{transform:translate3d(0,110vh,0) rotate(405deg);opacity:0}
+}
+@keyframes leaf-script{to{rotate:-360deg}}

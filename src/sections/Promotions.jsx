@@ -59,10 +59,16 @@ export default function Promotions() {
       }
     }
     const running=()=>ready && inView && !document.hidden && !pauseRef.current && !hovering && !detailOpen.current
+    let lastY=window.scrollY, boost=0
     const tick=t=>{
       frame=0
       if(!running()) { last=0; return }
-      if(last) offset.current=wrap(offset.current+Math.min(40,t-last)*.052,span||1)
+      if(last){
+        const dt=Math.min(40,t-last)
+        boost=Math.min(14,boost*.86+Math.abs(window.scrollY-lastY)*.17)
+        offset.current=wrap(offset.current+dt*.042+boost,span||1)
+      }
+      lastY=window.scrollY
       last=t
       draw()
       frame=requestAnimationFrame(tick)

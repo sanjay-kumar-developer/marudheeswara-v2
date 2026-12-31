@@ -7,7 +7,7 @@ import { useSiteData } from '../hooks/useSiteData'
 import { scrollToTarget } from '../lib/scroll'
 import { useScrollStory, enter } from '../lib/scrollStory'
 import { WhatsAppGlyph } from './Glyphs'
-import { whatsappLink, whatsappDefaultMessage, telLinkOf, directionsLinkOf } from '../lib/whatsapp'
+import { configuredWhatsappNumber, whatsappLink, whatsappDefaultMessage, telLinkOf, directionsLinkOf } from '../lib/whatsapp'
 
 /**
  * Footer v5 — premium footer: an outlined marquee ribbon above the giant
@@ -26,7 +26,7 @@ export default function Footer() {
   const L = useL()
   const { apiOnline, config } = useSiteData()
   const contact = config?.contact ?? {}
-  const waNumber = contact.whatsapp || site.whatsappNumber
+  const waNumber = configuredWhatsappNumber(contact.whatsapp || site.whatsappNumber)
   const phoneForCall = contact.phone || (apiOnline ? '' : site.whatsappNumber)
   const telHref = telLinkOf(phoneForCall)
   const dirUrl = directionsLinkOf(contact.directions)
@@ -90,7 +90,7 @@ export default function Footer() {
           <div>
             <p className="text-eyebrow text-sand/70">{t.footer.reach}</p>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
+              {waNumber && <li>
                 <a
                   href={whatsappLink(whatsappDefaultMessage(t), waNumber)}
                   target="_blank"
@@ -99,7 +99,7 @@ export default function Footer() {
                 >
                   <WhatsAppGlyph size={14} /> {t.common.whatsapp}
                 </a>
-              </li>
+              </li>}
               {telHref && (
                 <li>
                   <a href={telHref} className="inline-flex items-center gap-2 text-jasmine/85 hover:text-jasmine">

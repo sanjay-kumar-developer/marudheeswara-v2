@@ -1,4 +1,7 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import Ambient from "./components/Ambient"
+import Heritage from './sections/Heritage'
+import useChapters from "./lib/useChapters"
+import { useRef, useEffect, useLayoutEffect, useState } from 'react'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { useLang } from './i18n/hooks'
 import { OrderProvider } from './components/order/OrderContext'
@@ -15,22 +18,17 @@ import StickyBar from './components/StickyBar'
 import { OrderPill, OrderDrawer } from './components/order/OrderBuilder'
 import Hero from './sections/Hero'
 import Soil from './sections/Soil'
+import Passage from './sections/Passage'
+import Gallery from './sections/Gallery'
 import Hospitality from './sections/Hospitality'
 import Culinary from './sections/Culinary'
 import Beyond from './sections/Beyond'
 import Promotions from './sections/Promotions'
 import Reviews from './sections/Reviews'
 
-/**
- * App v5 — page order:
- *   Preloader (temple corridor, auto ~4s) > 1 Hero > ticker > 2 Soil & Soul >
- *   3 Hospitality > 4 Culinary > 5 Beyond the Food > Footer.
- * The 3D thali no longer lives in a fixed global layer — it mounts inside
- * Section 4's circular stage (see src/sections/Culinary.jsx), so the hero and
- * every other sheet run without WebGL.
- */
 
 function AppShell() {
+  const chapters=useRef(null)
   const { t, lang } = useLang()
   const { promotions, reviews } = useSiteData()
   const [heroReady, setHeroReady] = useState(false)
@@ -58,16 +56,26 @@ function AppShell() {
         {t.common.skip}
       </a>
 
+      <svg aria-hidden="true" width="0" height="0" style={{position:'absolute'}}>
+        <filter id="tamil-ink" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .84  0 -1.95 0 0 1.57"/>
+        </filter>
+      </svg>
       <Preloader onDone={() => setHeroReady(true)} onExit={() => setMotionReady(true)} />
       <ScrollProgress />
 
       <Header />
 
-      <main id="main" className="relative z-10">
-        <Hero ready={heroReady} />
+      <main id="main" ref={chapters} className="relative z-10">
+        <ChapterMotion stage={chapters} revision={lang+promotions.length+":"+reviews.length}/>
+        <Heritage ready={heroReady} />
+        <Ambient stage={chapters} />
         <Soil />
+        <Passage />
         <Hospitality />
+        <Hero ready={heroReady} />
         <Culinary />
+        <Gallery />
         <Promotions />
         <Reviews />
         <Beyond />
@@ -96,3 +104,5 @@ export default function App() {
     </LanguageProvider>
   )
 }
+
+function ChapterMotion({stage,revision}){useChapters(stage,revision);return null}

@@ -81,3 +81,12 @@ guard above.
 
 - `hero-madurai.webp` is the exact upgraded image supplied by Sanjay for the demo (1672 × 941); `hero-madurai-800.webp` is a resized delivery variant. Source/licensing pending client confirmation. This is the explicitly approved skyline exception to the earlier imagery guard.
 - `intro-corridor.svg` is the static export of the original procedural corridor artwork, and `intro-corridor.webp` its rasterized browser-ready version.
+
+## Dining room edition
+
+- feast.webp and feast-small.webp are responsive encodings of an original AI-generated illustrative vegetarian thali. They do not document an actual dish.
+- madurai.mp4 is a silent 12-second photo montage of the supplied Madurai skyline and two existing Marudheeswara interiors. No third-party footage or audio.
+- ivory.svg uses the supplied English logo paths in ivory for contrast. Tamil artwork is unchanged on disk.
+- Local Cormorant Garamond Medium and Medium Italic from Fontsource are covered by the SIL Open Font License in public/fonts/LICENSE.
+
+The Madurai poster, brass thali illustration and symbolic Chettinad doors in public/poster are AI-generated artwork for this concept. The doors do not depict the venue entrance. Steam over the coffee photo is an animated SVG overlay.

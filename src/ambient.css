@@ -1,0 +1,516 @@
+/* Ambient motion uses individual transform properties so scroll transforms compose. */
+.evening-air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.sun-haze {
+  position: absolute;
+  inset: 24% 0 0 35%;
+  background: radial-gradient(ellipse, #ffad4338, transparent 66%);
+  opacity: 0.55;
+}
+.swifts,
+.evening-air i {
+  display: none;
+}
+.loom {
+  background: #721d13;
+  color: #ffe8b4;
+  position: relative;
+  overflow: hidden;
+  padding: 8px 0;
+}
+.woven-line {
+  display: flex;
+  width: max-content;
+  border-block: 1px solid #f5b54a80;
+}
+.loom .repeat,
+.loom .repeat span {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.loom .repeat span {
+  gap: 16px;
+  white-space: nowrap;
+  height: 80px;
+}
+.loom b {
+  font: 400 clamp(15px, 1.3vw, 24px) / 1.5 'Noto Serif Tamil';
+}
+.loom em {
+  font: italic 500 clamp(26px, 2.6vw, 48px) / 1 var(--book);
+}
+.loom svg:not(.lucide) {
+  color: #ffc967;
+  margin: 0 24px 0 40px;
+  width: 36px;
+}
+.loom button {
+  display: none;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #f5b54a85;
+  border-radius: 50%;
+  place-items: center;
+  background: #721d13;
+  box-shadow: 0 0 24px 16px #721d13;
+}
+.loom button:hover {
+  background: #42140b;
+}
+#gallery .gallery-card .kolam-wheel {
+  position: absolute;
+  width: 112%;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 0;
+  opacity: 0.35;
+}
+#gallery .room-strip .gallery-card > span {
+  position: relative;
+  background: #a91e0ce0;
+  padding: 8px 16px;
+  border-radius: 40px;
+}
+#feast .print-controls {
+  justify-content: center;
+}
+#feast .discover {
+  background: #143a2bf5;
+  color: #fff2d6;
+  padding: 0 24px;
+  min-height: 48px;
+  border-radius: 40px;
+  border: 1px solid #ffda8999;
+}
+#feast .discover:hover {
+  background: #862210;
+}
+.passage-stage video {
+  transition: opacity 0.7s;
+}
+@media (max-width: 760px) {
+  .loom .repeat span {
+    height: 56px;
+    gap: 12px;
+  }
+  .loom svg:not(.lucide) {
+    width: 28px;
+    margin: 0 12px 0 24px;
+  }
+  .sun-haze {
+    inset: 8% 0 54%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loom button {
+    display: grid;
+  }
+  .loom .woven-line {
+    animation: weave 56s linear infinite;
+  }
+  .swifts {
+    display: block;
+    position: absolute;
+    top: 17%;
+    left: 0;
+    width: 130px;
+    height: 68px;
+    animation: fly 20s linear infinite -6s;
+  }
+  .swifts svg {
+    position: absolute;
+    fill: #201922;
+    transform-origin: center 75%;
+    animation: wing 1.05s ease-in-out var(--beat) infinite;
+  }
+  .evening-air i {
+    display: block;
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffdf95;
+    box-shadow: 0 0 7px 2px #ff9e36aa;
+    opacity: 0;
+    animation: lift linear infinite;
+  }
+  .sun-haze {
+    animation: afterglow 6s ease-in-out infinite alternate;
+  }
+  .daybreak .skyline {
+    animation: dolly 14s ease-in-out infinite alternate;
+  }
+  .dawn .kolam-wheel,
+  .gallery-card .kolam-wheel {
+    animation: revolve 72s linear infinite;
+  }
+  .dawn .kolam-wheel {
+    animation-duration: 52s;
+  }
+  .gallery-card .kolam-wheel {
+    animation-duration: 40s;
+    animation-direction: reverse;
+  }
+  .dawn-links button svg,
+  .discover svg {
+    animation: beckon 2.25s ease-in-out infinite;
+  }
+  .city-arch img,
+  .dish-frame .dish-art,
+  .room-strip > button img,
+  .poster-intro .city-art,
+  .coffee-loop img {
+    animation: dolly 10s ease-in-out infinite alternate;
+  }
+  .room-strip > button:nth-child(2) img {
+    animation-delay: -7s;
+  }
+  .room-strip > button:nth-child(3) img {
+    animation-delay: -4s;
+  }
+  .malli,
+  .story-flower {
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .story-flower {
+    transform-origin: 50% 95%;
+    animation-duration: 8s;
+  }
+  .ba-handle:not(:active):after,
+  .plate-points button[aria-pressed='true']:after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #fff4c9;
+    pointer-events: none;
+    animation: ripple 2.4s ease-out infinite;
+  }
+  .venue-welcome .venue-line {
+    transform-origin: left;
+    animation: extend 3s ease-in-out infinite alternate;
+  }
+  .review-stage .guest-star {
+    animation: glint 5s ease-in-out infinite;
+  }
+  .review-stage .guest-star:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+  .review-stage .guest-star:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+  .review-stage .guest-star:nth-child(4) {
+    animation-delay: 0.48s;
+  }
+  .review-stage .guest-star:nth-child(5) {
+    animation-delay: 0.64s;
+  }
+  #main.quiet
+    :is(
+      .skyline,
+      .kolam-wheel,
+      .evening-air *,
+      .woven-line,
+      .dawn-links svg,
+      .discover svg,
+      .city-arch img,
+      .dish-art,
+      .room-strip img,
+      .city-art,
+      .malli,
+      .story-flower,
+      .venue-line,
+      .guest-star,
+      .coffee-loop path
+    ),
+  #main.quiet :is(.plate-points button, .ba-handle):after,
+  #main
+    :is(section, .loom, .tasting, .poster-intro, .room-strip):not(.nearby)
+    :is(
+      .skyline,
+      .kolam-wheel,
+      .evening-air *,
+      .woven-line,
+      .dawn-links svg,
+      .discover svg,
+      .city-arch img,
+      .dish-art,
+      .room-strip img,
+      .city-art,
+      .malli,
+      .story-flower,
+      .venue-line,
+      .guest-star
+    ),
+  #main section:not(.nearby) :is(.plate-points button, .ba-handle):after {
+    animation-play-state: paused !important;
+  }
+}
+@media (max-width: 760px) {
+  .evening-air i:nth-child(even) {
+    display: none;
+  }
+  .swifts {
+    animation-duration: 14s;
+    top: 16%;
+  }
+}
+@keyframes weave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes fly {
+  0% {
+    transform: translate(-150px, 6vh);
+  }
+  45% {
+    transform: translate(45vw, -3vh);
+  }
+  100% {
+    transform: translate(105vw, 4vh);
+  }
+}
+@keyframes wing {
+  0%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  24%,
+  72% {
+    transform: scaleY(-0.65);
+  }
+}
+@keyframes lift {
+  0% {
+    transform: translate(0, 48px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.4;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--drift), -38vh);
+    opacity: 0;
+  }
+}
+@keyframes afterglow {
+  from {
+    opacity: 0.25;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+@keyframes dolly {
+  from {
+    scale: 1.005;
+  }
+  to {
+    scale: 1.105;
+  }
+}
+@keyframes revolve {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes beckon {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  35% {
+    translate: 0 5px;
+  }
+}
+@keyframes sway {
+  from {
+    translate: 0 -6px;
+    rotate: -2deg;
+  }
+  to {
+    translate: 0 8px;
+    rotate: 2deg;
+  }
+}
+@keyframes ripple {
+  from {
+    opacity: 0.96;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.95;
+  }
+}
+@keyframes extend {
+  from {
+    scale: 0.55 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes glint {
+  0%,
+  18%,
+  100% {
+    translate: 0;
+    scale: 1;
+  }
+  9% {
+    translate: 0 -3px;
+    scale: 1.12;
+  }
+}
+.dawn video.skyline {
+  opacity: 0;
+  transition: opacity 1s;
+}
+.dawn video.skyline.decoded {
+  opacity: 1;
+}
+.dawn:has(video.decoded) .evening-air {
+  display: none;
+}
+
+/* The rotor owns the bowl coordinates. GSAP only moves its outer stage. */
+#feast {
+  --lap: 23s;
+}
+#feast .tasting {
+  --lap: 38s;
+}
+#feast.travel .tasting {
+  --lap: 26s;
+}
+#feast .print-controls {
+  z-index: 6;
+  pointer-events: none;
+}
+#feast .discover {
+  pointer-events: auto;
+  box-shadow: 0 6px 28px #2d1009a8;
+}
+.thali-turn,
+.rim-light,
+.brass-halo,
+.brass-halo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.thali-turn {
+  border-radius: 50%;
+  box-shadow: 0 0 24px #ffb42690;
+}
+.thali-turn img {
+  height: 100%;
+  object-fit: contain;
+}
+.brass-halo,
+.rim-light {
+  pointer-events: none;
+}
+.brass-halo {
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  color: #ffdc82;
+  opacity: 0.94;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd24766 53%, #ffac222e 62%, transparent 71%);
+}
+.tasting .brass-halo {
+  color: #fada88;
+}
+.rim-light {
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0deg,
+    #ffc55255 12deg,
+    #fff9d8 19deg,
+    transparent 26deg,
+    transparent 148deg,
+    #ffcc6488 162deg,
+    #fff6cf 166deg,
+    transparent 174deg,
+    transparent
+  );
+  mask-image: radial-gradient(closest-side, transparent 92%, black 97%, transparent 100%);
+}
+@media (max-width: 800px) {
+  #feast .cover-plate {
+    top: 56%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thali-turn {
+    animation: thali-lap var(--lap) linear infinite;
+  }
+  .plate-points button svg {
+    animation: thali-lap var(--lap) linear infinite reverse;
+  }
+  .brass-halo svg {
+    animation: thali-lap 52s linear infinite reverse;
+  }
+  .rim-light {
+    animation: thali-lap 6s linear infinite reverse;
+  }
+  .brass-halo {
+    animation: gold-pulse 3s ease-in-out infinite alternate;
+  }
+  #main.quiet :is(.thali-turn, .brass-halo, .brass-halo svg, .rim-light, .plate-points button svg),
+  #feast
+    :is(.tasting, .poster-intro):not(.nearby)
+    :is(.thali-turn, .brass-halo, .brass-halo svg, .rim-light, .plate-points button svg),
+  #feast.travel .cover-plate *,
+  .thali-turn:has(button:focus-visible, button:active),
+  .thali-turn:has(button:focus-visible, button:active) button svg {
+    animation-play-state: paused;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .thali-turn:has(button:hover),
+  .thali-turn:has(button:hover) button svg {
+    animation-play-state: paused;
+  }
+}
+@keyframes thali-lap {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gold-pulse {
+  from {
+    opacity: 0.56;
+    scale: 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1.035;
+  }
+}

@@ -61,9 +61,9 @@ export default function Beyond() {
       <div className="venue-visit-heading">
         <Reveal>
           <p className="venue-eyebrow"><span className="venue-line"/>{ta?'வருகைக்கு தயாராகுங்கள்':'Your visit'}</p>
-          <h2 id="venue-visit-title" className="venue-display">{ta?<>ஒரு மேசை.<br/><em>பல நினைவுகள்.</em></>:<>Come as a guest.<br/><em>Stay for the feeling.</em></>}</h2>
+          <h2 id="venue-visit-title" className="venue-display">{ta?<>ஒரு மேசை.<br/><em>பல நினைவுகள்.</em></>:<>Join us <em>in Madurai.</em></>}</h2>
         </Reveal>
-        <Reveal><p>{ta?'மருதீஸ்வராவில் உணவுக்கு அப்பால் கலை, மரபு, விருந்தோம்பல் ஆகியவற்றை நேரில் அனுபவியுங்கள். உங்கள் வருகையைத் திட்டமிடுங்கள்.':'Discover Marudheeswara for yourself. Set aside a little time for good food, beautiful surroundings and the company of people you love.'}</p></Reveal>
+        <Reveal><p>{ta?'மருதீஸ்வராவில் உணவுக்கு அப்பால் கலை, மரபு, விருந்தோம்பல் ஆகியவற்றை நேரில் அனுபவியுங்கள். உங்கள் வருகையைத் திட்டமிடுங்கள்.':'Find us in Iyer Bungalow on Kannanenthal Main Road. Bring the whole family or settle in for a quiet meal for two.'}</p></Reveal>
       </div>
       <div className="venue-visit-grid">
         <div className="min-w-0 flex flex-col gap-5">
@@ -167,7 +167,7 @@ function ReserveCard() {
     setError(false)
     setBookingError('')
     if (!apiOnline && !retrying) {
-      if (!waNumber) { setBookingError('noContact'); return }
+      if (!waNumber) { setSent({ ...payload, preview:true, day:dayLabel }); return }
       const record = { ...payload, ref: null, day: dayLabel }
       window.open(whatsappLink(whatsappMessage(record), waNumber), '_blank', 'noopener')
       setSent(record)
@@ -215,8 +215,8 @@ function ReserveCard() {
           {sent ? (
             <div className="flex min-h-[420px] flex-col items-start justify-center">
               <CheckCircle2 size={30} className="text-turmeric" aria-hidden="true" />
-              <h3 className="text-h3 mt-4 text-jasmine">{sent.ref ? t.beyond.reserve.successTitle : t.beyond.reserve.offlineTitle}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-sand">{sent.ref ? t.beyond.reserve.successBody : t.beyond.reserve.offlineBody}</p>
+              <h3 className="text-h3 mt-4 text-jasmine">{sent.preview ? (lang==='ta'?'முன்பதிவு முன்னோட்டம்':'Reservation preview') : sent.ref ? t.beyond.reserve.successTitle : t.beyond.reserve.offlineTitle}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-sand">{sent.preview ? (lang==='ta'?'இது மாதிரி மட்டுமே. கோரிக்கை அனுப்பப்படவில்லை.':'Demo only. No reservation was saved or sent.') : sent.ref ? t.beyond.reserve.successBody : t.beyond.reserve.offlineBody}</p>
               {sent.ref && (
                 <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-brass/40 bg-night/50 px-3 py-1.5 text-[11px] font-bold tracking-[0.16em] text-gold-light uppercase">
                   <span className="h-1.5 w-1.5 rounded-full bg-turmeric" aria-hidden="true" />
@@ -274,11 +274,11 @@ function ReserveCard() {
               <h3 className="text-h2 text-jasmine" data-skew>
                 {t.beyond.reserve.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-sand">{t.beyond.reserve.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-sand">{apiOnline?t.beyond.reserve.body:(lang==='ta'?'நாள், நேரம் மற்றும் விருந்தினர்களின் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்.':'Choose a date, time and party size.')}</p>
 
               {!apiOnline && !loading && (
                 <p className="mt-4 rounded-xl border border-brass/30 bg-night/40 px-4 py-3 text-[12.5px] leading-relaxed text-sand/85">
-                  {t.beyond.reserve.offlineNote}
+                  {waNumber?t.beyond.reserve.offlineNote:(lang==='ta'?'மாதிரி மட்டும். முன்பதிவு செய்யப்படாது.':'Demo only. Use sample details to preview a request. Nothing will be sent.')}
                 </p>
               )}
 
@@ -443,7 +443,7 @@ function ReserveCard() {
 
               <button type="submit" disabled={sending || loading || (!retrying && apiOnline && (!liveSlots || slotsLoading))} className="btn-base btn-primary mt-6 w-full">
                 <WhatsAppGlyph size={16} />
-                {sending ? t.beyond.reserve.saving : retrying ? t.beyond.reserve.retry : apiOnline ? t.beyond.reserve.submitOnline : t.beyond.reserve.submit}
+                {sending ? t.beyond.reserve.saving : retrying ? t.beyond.reserve.retry : apiOnline ? t.beyond.reserve.submitOnline : waNumber ? t.beyond.reserve.submit : (lang==='ta'?'முன்னோட்டம்':'Preview request')}
               </button>
             </form>
           )}
@@ -619,7 +619,7 @@ function VisitCard() {
   const L = useL()
   const { apiOnline, config } = useSiteData()
   const contact = config?.contact ?? {}
-  const waNumber = contact.whatsapp || site.whatsappNumber
+  const waNumber = configuredWhatsappNumber(contact.whatsapp || site.whatsappNumber)
   /* call number: live phone when set; in fallback mode the WhatsApp number
      (v5 behaviour); nothing when the API is online with no phone set */
   const phoneForCall = contact.phone || (apiOnline ? '' : site.whatsappNumber)
@@ -688,7 +688,7 @@ function VisitCard() {
         ) : (
           <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-sand">
             <Clock3 size={15} className="mt-0.5 shrink-0 text-brass" aria-hidden="true" />
-            {t.beyond.visit.timings}
+            {waNumber?t.beyond.visit.timings:'170, Kannanenthal Main Road, Anbu Nagar, Iyer Bungalow'}
           </p>
         )}
 
@@ -702,7 +702,7 @@ function VisitCard() {
             <MapPin size={15} aria-hidden="true" />
             {t.beyond.visit.directions}
           </a>
-          <a
+          {waNumber && <a
             href={whatsappLink(whatsappDefaultMessage(t), waNumber)}
             target="_blank"
             rel="noopener noreferrer"
@@ -710,7 +710,7 @@ function VisitCard() {
           >
             <WhatsAppGlyph size={15} />
             {t.common.whatsapp}
-          </a>
+          </a>}
         </div>
         {telHref && (
           <a href={telHref} className="btn-base btn-outline mt-3 w-full text-sm text-jasmine">

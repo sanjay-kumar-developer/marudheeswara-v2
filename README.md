@@ -1,3 +1,5 @@
+> Current public design and demo details are in [DINING-ROOM.md](DINING-ROOM.md).
+
 # Marudheeswara — Cinematic Edition
 
 A concept website for the pure vegetarian restaurant in Iyer Bungalow,

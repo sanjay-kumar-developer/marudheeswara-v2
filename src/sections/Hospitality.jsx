@@ -25,7 +25,7 @@ export default function Hospitality() {
         <p className="venue-eyebrow" data-arrive><span className="venue-line"/>{ta?'தமிழ் விருந்தோம்பல்':'The art of Tamil hospitality'}</p>
         <span className="venue-welcome-tamil" lang="ta" data-arrive>{t.hospitality.word}</span>
         <h2 className="venue-display" id="venue-welcome-title" data-arrive>{ta?<>விருந்தினர் அல்ல.<br/><em>நம் குடும்பம்.</em></>:<>Not just a guest,<br/><em>but one of our own.</em></>}</h2>
-        <p data-arrive>{ta?'விருந்தோம்பல் என்பது வெறும் உணவு பரிமாறுவது அல்ல. வருபவரை மனதார வரவேற்று, அவருடன் நேரத்தையும் அன்பையும் பகிர்வது.':'Virundhombal means more than serving a meal. It is the Tamil tradition of welcoming someone with an open heart and making them feel they belong.'}</p>
+        <p data-arrive>{ta?'விருந்தோம்பல் என்பது வெறும் உணவு பரிமாறுவது அல்ல. வருபவரை மனதார வரவேற்று, அவருடன் நேரத்தையும் அன்பையும் பகிர்வது.':'At a Tamil table, care often sounds like “Konjam innum?” Just a little more? We call it virundhombal. It’s the extra spoonful of sambar and the time to finish a story before the plates are cleared.'}</p>
         <p className="venue-welcome-last" data-arrive>{ta?'வந்து அமருங்கள். பேசுங்கள். அன்புடன் உண்ணுங்கள்.':'Come in. Take your time. Share something good.'}</p>
       </div>
       <div className="venue-welcome-table">

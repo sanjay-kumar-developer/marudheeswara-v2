@@ -19,9 +19,13 @@ import './index.css'
 import './cinema.css'
 import './ambience.css'
 import './sangam.css'
+import './house.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
 )
+import './festival.css'
+import './ambient.css'
+import './wheel.css'

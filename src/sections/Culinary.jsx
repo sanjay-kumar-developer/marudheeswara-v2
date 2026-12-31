@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Plus, Check, Minus, MoveRight, Sparkles, ChevronLeft, ChevronRight, UtensilsCrossed } from 'lucide-react'
+import { Plus, Check, Minus, Sparkles, ChevronLeft, ChevronRight, UtensilsCrossed } from 'lucide-react'
 import { featured, menu as staticMenu } from '../data/site'
 import { useLang, useL } from '../i18n/hooks'
 import { useQuality } from '../hooks/useQuality'
@@ -9,9 +9,9 @@ import Reveal from '../components/Reveal'
 import { BatchReveal } from '../components/Reveal'
 import { VegMark } from '../components/Glyphs'
 import { useOrder } from '../components/order/useOrder'
-import { whatsappLink, buildOrderMessage } from '../lib/whatsapp'
+import { configuredWhatsappNumber, whatsappLink, buildOrderMessage } from '../lib/whatsapp'
 import { WhatsAppGlyph } from '../components/Glyphs'
-import { useScrollStory, enter, photoDrift } from '../lib/scrollStory'
+import { ScrollTrigger } from '../lib/scroll'
 
 const ERAS = ['all', 'traditional', 'contemporary']
 
@@ -26,7 +26,7 @@ const ThaliStage = lazy(() => import('../three/ThaliStage'))
  * src/three/ThaliStage.jsx — or a still thali on the low tier), the dish
  * list with add buttons in the middle, and the sticky ticket-style
  * "Your table" card at right, reusing the shared OrderContext.
- * Merges the old Featured section as the "Signature plates" tilted rail.
+ * Merges the old Featured section as the "Signature plates" carousel.
  */
 export default function Culinary() {
   const { t, lang } = useLang()
@@ -37,6 +37,11 @@ export default function Culinary() {
     const original = staticMenu.flatMap(c => c.items).find(item => item.id === card.menuId)
     return original && allItems.some(item => item.name?.en === original.name.en)
   })
+  const [expanded,setExpanded]=useState(false)
+  useEffect(()=>{
+    const frame=requestAnimationFrame(()=>ScrollTrigger.refresh())
+    return ()=>cancelAnimationFrame(frame)
+  },[expanded,menu])
   const [era, setEra] = useState('all')
   const [active, setActive] = useState(staticMenu[0].id)
   const tabRefs = useRef({})
@@ -97,21 +102,16 @@ export default function Culinary() {
       {hasSignature && <div className="venue-signatures mt-10 md:mt-14">
         <div className="venue-signature-wrap">
           <div className="venue-signature-panel">
-            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-              <div>
-                <Reveal as="h3" className="venue-signature-title text-jasmine">{t.culinary.signature.label}</Reveal>
-              </div>
-              <p className="hidden items-center gap-2 pb-2 text-xs font-semibold tracking-[0.22em] text-sand/70 uppercase sangam-signature-hint">
-                {t.culinary.signature.hint}
-                <MoveRight size={15} className="animate-pulse-soft" aria-hidden="true" />
-              </p>
-            </div>
             <SignatureRail />
           </div>
         </div>
       </div>}
 
-        {/* era filter chips over the category tabs */}
+        <button className="explore-menu" aria-expanded={expanded} aria-controls="kitchen-list" onClick={()=>setExpanded(v=>!v)}>
+          {expanded?(lang==='ta'?'பட்டியலை மூடு':'Close menu'):(lang==='ta'?'முழு உணவுப் பட்டியல்':'Explore the full menu')}
+          {expanded?<Minus size={20}/>:<Plus size={20}/>}
+        </button>
+        <div hidden={!expanded} id="kitchen-list">
         <Reveal className="mt-10">
           <div
             role="group"
@@ -225,9 +225,8 @@ export default function Culinary() {
             </div>
           </div>
         </div>
+        </div>
       </div>
-
-
     </section>
   )
 }
@@ -430,9 +429,10 @@ function TableTicket() {
 
   const total = showPrices ? rows.reduce((a, r) => a + (r.price ?? 0) * r.qty, 0) : null
 
+  const destination = configuredWhatsappNumber(config?.contact?.whatsapp)
   const send = () => {
     const message = buildOrderMessage(rows, t.order.messageIntro)
-    window.open(whatsappLink(message, config?.contact?.whatsapp || undefined), '_blank', 'noopener')
+    window.open(whatsappLink(message, destination || ''), '_blank', 'noopener')
   }
 
   return (
@@ -503,7 +503,7 @@ function TableTicket() {
           <div className="flex flex-col gap-2 px-5 pt-3 pb-5">
             <button type="button" onClick={send} className="btn-base btn-primary w-full">
               <WhatsAppGlyph size={15} />
-              {t.culinary.table.send} · {count}
+              {destination?t.culinary.table.send:(t.lang==='ta'?'பட்டியலைப் பகிர்':'Share selection')} · {count}
             </button>
             <button
               type="button"
@@ -520,7 +520,7 @@ function TableTicket() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Signature plates — tilted card rail (merges the old Featured)      */
+/*  Signature plates — swipe carousel (merges the old Featured)      */
 /* ------------------------------------------------------------------ */
 function DishPhoto({ src, srcSet, sizes, className = '' }) {
   const [failed, setFailed] = useState(false)
@@ -528,20 +528,13 @@ function DishPhoto({ src, srcSet, sizes, className = '' }) {
   return <img src={src} srcSet={srcSet} sizes={sizes} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable="false" className={className} onError={() => setFailed(true)} />
 }
 
-function signatureStory(root, desktop) {
-  const rail = root.querySelector('.signature-track')
-  if (!rail) return
-  enter(rail, rail.querySelectorAll('article'), { y: 25, stagger: .1, start: 'top 88%' })
-  if (desktop) rail.querySelectorAll('.signature-plate-image img').forEach(img => photoDrift(img, true, 4))
-}
-
 function SignatureRail() {
   const { t, lang } = useLang()
   const L = useL()
   const { add, items } = useOrder()
   const { allItems, apiOnline } = useSiteData()
-  const root = useRef(null)
-  const rail = useRef(null)
+  const [current,setCurrent] = useState(0)
+  const swipeStart = useRef(null)
   const plates = (() => {
     const custom = allItems.filter(d => d.featured)
     // Staff-picked plates are authoritative. Until configured, show existing
@@ -554,36 +547,38 @@ function SignatureRail() {
       const sd = staticDishes.find(item => item.id === d.menuId)
       const live = allItems.find(item => sd && item.name?.en === sd.name.en)
       if (!live && apiOnline) return []
-      return [{ id: d.id, live, name: d.name, line: d.line, src: d.image.src,
+      return [{ id: d.id, live, name: live?.name ?? d.name, line: d.menuId==='idli' ? live?.desc ?? d.line : d.line, src: d.image.src,
         srcSet: `${d.image.src} 800w, ${d.image.src2} 1400w`, veg: live?.veg }]
     })
   })()
-  useScrollStory(root, signatureStory, plates.map(p => p.id).join('|') + lang)
-  const moveRail = direction => rail.current?.scrollBy({ left: direction * (rail.current.clientWidth * .76), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-
-  return (
-    <div ref={root}>
-      <div ref={rail} className="signature-track mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pt-3 pb-5 [scrollbar-width:none]" data-lenis-prevent-touch>
-        {plates.map(dish => {
-          const live = dish.live
-          const qty = live ? (items[live.id] ?? 0) : 0
-          const soldOut = !live || live.available === false
-          return (
-            <article key={dish.id} className="group relative flex h-[54vh] max-h-[460px] min-h-[360px] w-[74vw] shrink-0 snap-center flex-col overflow-hidden border border-brass/25 bg-[#241509] sm:w-[340px]">
-              <div className="signature-plate-image relative min-h-0 flex-1 overflow-hidden">
-                <DishPhoto key={dish.src} src={dish.src} srcSet={dish.srcSet} sizes="(min-width: 640px) 340px, 74vw" className="h-full w-full object-cover"/>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/75 to-transparent" aria-hidden="true"/>
-                {dish.veg !== false && <span className="absolute top-5 right-5 inline-flex items-center gap-1.5 border border-leaf/50 bg-night/90 px-2.5 py-1.5 text-[10px] font-bold text-[#9cc98a] uppercase"><VegMark size={10}/>{t.culinary.pureVeg}</span>}
-              </div>
-              <div className="relative flex min-h-[108px] items-end justify-between gap-4 p-5">
-                <div className="min-w-0"><h3 className="text-h3 text-jasmine">{L(dish.name)}</h3><p className="mt-1 text-sm leading-relaxed text-sand/85">{L(dish.line)}</p></div>
-                <button type="button" onClick={() => live && add(live.id)} disabled={soldOut} aria-label={`${t.culinary.add}: ${L(dish.name)}`} className={`relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors ${soldOut ? 'cursor-not-allowed border border-brass/30 text-sand/40' : qty > 0 ? 'bg-leaf text-jasmine' : 'bg-kumkum text-jasmine hover:bg-kumkum-deep'}`}><Plus size={18}/>{qty > 0 && <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-turmeric px-1 text-[10px] font-bold text-night">{qty}</span>}</button>
-              </div>
-            </article>
-          )
-        })}
-      </div>
-      {plates.length > 1 && <div className="sangam-signature-controls flex justify-end gap-2"><button type="button" className="signature-arrow" onClick={() => moveRail(-1)} aria-label={lang === 'ta' ? 'முந்தைய உணவு' : 'Previous signature dish'}><ChevronLeft size={20}/></button><button type="button" className="signature-arrow" onClick={() => moveRail(1)} aria-label={lang === 'ta' ? 'அடுத்த உணவு' : 'Next signature dish'}><ChevronRight size={20}/></button></div>}
+  if (!plates.length) return null
+  const i=current%plates.length
+  const dish=plates[i], live=dish.live
+  const qty=live ? items[live.id]??0 : 0
+  const ta=lang==='ta'
+  const step=n=>setCurrent((i+n+plates.length)%plates.length)
+  return <div className="dish-theatre">
+    <div className="dish-frame" onTouchStart={e=>{swipeStart.current=e.touches[0].clientX}} onTouchEnd={e=>{
+      if(swipeStart.current===null)return
+      const dx=e.changedTouches[0].clientX-swipeStart.current
+      if(Math.abs(dx)>55)step(dx<0?1:-1)
+      swipeStart.current=null
+    }}>
+      <DishPhoto key={dish.id} src={dish.src} srcSet={dish.srcSet} sizes="(min-width: 760px) 50vw, 90vw" className="dish-art"/>
     </div>
-  )
+    <div className="dish-info">
+      <p className="chapter-tag">{t.culinary.signature.label}</p>
+      <div key={dish.id} className="page-turn" aria-live="polite">
+        <h3>{L(dish.name)}</h3><p>{L(dish.line)}</p>
+        <button type="button" className="add-plate" disabled={!live||live.available===false} onClick={()=>add(live.id)}>
+          {live?.available===false?t.culinary.notAvailable:<><Plus size={19}/>{t.culinary.add}{qty>0?' ('+qty+')':''}</>}
+        </button>
+      </div>
+      {plates.length>1&&<div className="dish-pager">
+        <button type="button" className="arch-control" onClick={()=>step(-1)} aria-label={ta?'முந்தைய உணவு':'Previous signature dish'}><ChevronLeft size={20}/></button>
+        <div>{plates.map((p,j)=><button key={p.id} aria-pressed={i===j} onClick={()=>setCurrent(j)} aria-label={L(p.name)}/>)}</div>
+        <button type="button" className="arch-control" onClick={()=>step(1)} aria-label={ta?'அடுத்த உணவு':'Next signature dish'}><ChevronRight size={20}/></button>
+      </div>}
+    </div>
+  </div>
 }

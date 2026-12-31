@@ -6,28 +6,23 @@ import { useLang } from '../i18n/hooks'
 import { getLenis, scrollToTarget, ScrollTrigger } from '../lib/scroll'
 import { useSiteData } from '../hooks/useSiteData'
 import { WhatsAppGlyph } from './Glyphs'
-import { whatsappLink, whatsappDefaultMessage, telLinkOf } from '../lib/whatsapp'
+import { configuredWhatsappNumber, whatsappLink, whatsappDefaultMessage, telLinkOf } from '../lib/whatsapp'
 
 const ANCHORS = [
   { id: '#soil', key: 'story' },
   { id: '#hospitality', key: 'hospitality' },
   { id: '#culinary', key: 'menu' },
-  { id: '#updates', key: 'updates' },
+  { id: '#gallery', key: 'gallery' },
+  { id: '#reviews', key: 'reviews' },
   { id: '#beyond', key: 'beyond' },
 ]
 
-/**
- * Header v5 — floating pill navbar at top centre (reference-site pattern):
- * logo · links · EN/TA · Reserve. All v4 logic is kept: active-section
- * underline, hide on scroll-down / show on scroll-up, and the mobile
- * full-screen sheet with focus trap + Escape.
- */
 export default function Header() {
   const { t, lang, setLang } = useLang()
-  const { apiOnline, config, promotions } = useSiteData()
-  const hasPromotions = promotions.length > 0
-  const anchors = ANCHORS.filter(a => a.id !== '#updates' || hasPromotions)
-  const waNumber = config?.contact?.whatsapp || site.whatsappNumber
+  const { apiOnline, config } = useSiteData()
+
+  const anchors = ANCHORS
+  const waNumber = configuredWhatsappNumber(config?.contact?.whatsapp || site.whatsappNumber)
   const callHref = telLinkOf(config?.contact?.phone || (apiOnline ? '' : site.whatsappNumber))
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -39,7 +34,7 @@ export default function Header() {
 
   /* active-section indicator — brass hairline under the section in view */
   useEffect(() => {
-    const triggers = ANCHORS.filter(a => a.id !== '#updates' || hasPromotions).map((a) =>
+    const triggers = ANCHORS.map((a) =>
       ScrollTrigger.create({
         trigger: a.id,
         start: 'top 45%',
@@ -50,7 +45,7 @@ export default function Header() {
       }),
     )
     return () => triggers.forEach((tr) => tr.kill())
-  }, [hasPromotions])
+  }, [])
 
   /* hide on scroll down, show on scroll up */
   useEffect(() => {
@@ -61,6 +56,7 @@ export default function Header() {
         const y = window.scrollY
         setScrolled(y > 24)
         const delta = y - lastY.current
+        if (y <= 100) setActiveSection(null)
         if (menuOpen || y <= 160) setHidden(false)
         else if (Math.abs(delta) > 8) setHidden(delta > 0)
         if (Math.abs(delta) > 8) lastY.current = y
@@ -117,103 +113,19 @@ export default function Header() {
 
   return (
     <>
-      {/* the pill rides a full-width rail so the hide transform never fights
-          the centering translate */}
-      <div
-        className={`pointer-events-none cinema-header-rail fixed inset-x-0 top-0 z-[60] flex justify-center transition-[transform,opacity] duration-500 ease-out ${scrolled ? 'cinema-header-solid' : ''} ${
-          hidden ? '-translate-y-[130%] opacity-0' : 'translate-y-0 opacity-100'
-        }`}
-      >
-        <header
-          className={`nav-pill pointer-events-auto flex max-w-full items-center gap-3 rounded-full border py-1.5 pr-1.5 pl-3.5 transition-[border-color,box-shadow] duration-500 sm:gap-4 ${
-            scrolled ? 'border-brass/45 shadow-[0_18px_48px_-16px_rgba(10,5,3,0.72)]' : 'border-brass/25'
-          }`}
-        >
-          {/* wordmark */}
-          <a
-            href="#hero"
-            onClick={(e) => go(e, '#hero')}
-            className="group flex shrink-0 items-center gap-2.5 py-0.5 text-jasmine"
-            aria-label={site.name.en}
-          >
-            <BrandLogo lang={lang} className="official-nav-logo" />
-          </a>
-
-          <span
-            className="hidden h-6 w-px bg-gradient-to-b from-transparent via-brass/50 to-transparent xl:block"
-            aria-hidden="true"
-          />
-
-          {/* desktop links */}
-          <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
-            {anchors.map((a) => {
-              const active = activeSection === a.id
-              return (
-                <a
-                  key={a.id}
-                  href={a.id}
-                  onClick={(e) => go(e, a.id)}
-                  aria-current={active ? 'true' : undefined}
-                  className={`link-underline relative rounded-full px-3.5 py-2 text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-300 ${
-                    active ? 'bg-jasmine/[0.07] text-jasmine' : 'text-sand/80 hover:bg-jasmine/[0.05] hover:text-jasmine'
-                  }`}
-                >
-                  {t.nav[a.key]}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute bottom-0.5 left-1/2 h-px w-[55%] -translate-x-1/2 bg-turmeric transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      active ? 'scale-x-100' : 'scale-x-0'
-                    }`}
-                  />
-                </a>
-              )
-            })}
-          </nav>
-
-          {/* language toggle — one compact segmented control */}
-          <div
-            className="flex shrink-0 items-center gap-0.5 rounded-full border border-brass/25 bg-night/40 p-0.5 text-[11px] font-semibold"
-            role="group"
-            aria-label="Language / மொழி"
-          >
-            {['en', 'ta'].map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                aria-pressed={lang === code}
-                lang={code}
-                className={`min-h-10 rounded-full px-2.5 tracking-[0.02em] transition-colors duration-300 ${
-                  lang === code ? 'bg-brass/30 text-jasmine' : 'text-sand/70 hover:text-jasmine'
-                }`}
-              >
-                {code === 'en' ? 'EN' : 'தமிழ்'}
-              </button>
-            ))}
-          </div>
-
-          {/* Reserve CTA */}
-          <a
-            href="#reserve"
-            onClick={(e) => go(e, '#reserve')}
-            className="btn-base btn-primary hidden h-9 min-h-9 px-[18px] text-[12.5px] tracking-[0.03em] sm:inline-flex"
-          >
-            {t.nav.reserve}
-          </a>
-
-          {/* hamburger (mobile) */}
-          <button
-            type="button"
-            ref={opener}
-            onClick={() => setMenuOpen(true)}
-            aria-label={t.nav.openMenu}
-            aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brass/40 text-jasmine xl:hidden"
-          >
-            <Menu size={18} />
-          </button>
-        </header>
-      </div>
+      <header className={['house-nav',scrolled?'solid':'',hidden?'away':''].join(' ')}>
+        <a href="#hero" onClick={e=>go(e,'#hero')} aria-label={site.name.en}>
+          <BrandLogo lang={lang} className="official-nav-logo"/>
+        </a>
+        <nav aria-label={lang==='ta'?'வழிகாட்டி':'Primary'}>
+          {anchors.map(a=><a key={a.id} href={a.id} onClick={e=>go(e,a.id)} aria-current={activeSection===a.id?'location':undefined}>{t.nav[a.key]}</a>)}
+        </nav>
+        <div className="house-actions">
+          <button className="house-language" onClick={()=>setLang(lang==='en'?'ta':'en')} lang={lang==='en'?'ta':'en'}>{lang==='en'?'தமிழ்':'English'}</button>
+          <a className="house-cta" href="#reserve" onClick={e=>go(e,'#reserve')}>{t.nav.reserve}</a>
+          <button ref={opener} className="house-toggle" aria-label={t.nav.openMenu} aria-expanded={menuOpen} onClick={()=>setMenuOpen(true)}><Menu size={26} strokeWidth={1.4}/></button>
+        </div>
+      </header>
 
       {/* mobile full-screen sheet */}
       <div
@@ -222,7 +134,7 @@ export default function Header() {
         aria-modal="true"
         aria-label={t.nav.openMenu}
         data-lenis-prevent
-        className={`panel-night fixed inset-0 z-[85] flex flex-col overflow-y-auto transition-[opacity,visibility] duration-400 xl:hidden ${
+        className={`panel-night fixed inset-0 z-[85] flex flex-col overflow-y-auto transition-[opacity,visibility] duration-400 ${
           menuOpen ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
         {...(menuOpen ? {} : { inert: true, 'aria-hidden': true })}
@@ -272,7 +184,7 @@ export default function Header() {
         </nav>
 
         <div className="flex gap-3 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-          <a
+          {waNumber && <a
             href={whatsappLink(whatsappDefaultMessage(t), waNumber)}
             target="_blank"
             rel="noopener noreferrer"
@@ -280,7 +192,7 @@ export default function Header() {
           >
             <WhatsAppGlyph size={16} />
             {t.nav.whatsapp}
-          </a>
+          </a>}
           {callHref && <a href={callHref} className="btn-base btn-outline flex-1 text-jasmine" aria-label={t.beyond.visit.call}>
             <Phone size={16} />
             {t.beyond.visit.call}
